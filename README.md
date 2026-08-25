@@ -226,3 +226,4 @@ const q = generateAdditionQuestion({ maxTotal: 15, choiceCount: 3 });
 ## الترخيص
 
 هذا المشروع خاصّ ولا يملك ملف ترخيص حاليًا. أضِف ترخيصًا قبل أي توزيع عام.
+# math-quest-game
