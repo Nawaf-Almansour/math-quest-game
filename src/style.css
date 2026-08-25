@@ -1,0 +1,64 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0f172a;
+  touch-action: none;
+  /* Respect notched-device safe areas (iPhone X+). */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Orientation prompt overlay shown on portrait phones. */
+#orient-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0f172a;
+  color: #f5efe2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 9999;
+  font-family: sans-serif;
+  padding: 24px;
+}
+
+#orient-overlay .icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: rotate 2s ease-in-out infinite;
+}
+
+#orient-overlay .msg {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+@keyframes rotate {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  #orient-overlay {
+    display: flex;
+  }
+}

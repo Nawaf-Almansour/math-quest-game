@@ -1,0 +1,17 @@
+{
+  "levelId": "addition-01",
+  "world": "addition",
+  "difficulty": 1,
+  "mathSkill": "addition_to_15",
+  "maxTotal": 15,
+  "levelWidth": 1700,
+  "levelHeight": 480,
+  "groundY": 448,
+  "groundGap": { "startX": 1280, "endX": 1504 },
+  "platforms": [
+    { "x": 300, "y": 340, "tiles": 3 },
+    { "x": 600, "y": 260, "tiles": 2 }
+  ],
+  "gapAnswerChallenge": { "x": 880, "y": 376 },
+  "finish": { "x": 1600, "y": 384 }
+}
