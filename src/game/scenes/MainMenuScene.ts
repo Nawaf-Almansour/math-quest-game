@@ -61,8 +61,8 @@ export class MainMenuScene extends Phaser.Scene {
     playButton.on("pointerover", () => playButton.setBackgroundColor("#b83a30"));
     playButton.on("pointerout", () => playButton.setBackgroundColor("#d9483c"));
 
-    const levelButton = this.add
-      .text(width / 2, height * 0.56, "Level 1", {
+    const levelSelectButton = this.add
+      .text(width / 2, height * 0.56, "Level Select", {
         fontFamily: "sans-serif",
         fontSize: "20px",
         color: "#2b2a22",
@@ -72,11 +72,29 @@ export class MainMenuScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
 
-    levelButton.on("pointerdown", () => {
-      this.scene.start("Level", { levelId: "addition-01" });
+    levelSelectButton.on("pointerdown", () => {
+      this.scene.start("LevelSelect");
     });
-    levelButton.on("pointerover", () => levelButton.setBackgroundColor("#7d8a55"));
-    levelButton.on("pointerout", () => levelButton.setBackgroundColor("#9aa85c"));
+    levelSelectButton.on("pointerover", () => levelSelectButton.setBackgroundColor("#7d8a55"));
+    levelSelectButton.on("pointerout", () => levelSelectButton.setBackgroundColor("#9aa85c"));
+
+    // Settings button.
+    const settingsButton = this.add
+      .text(width / 2, height * 0.68, "Settings", {
+        fontFamily: "sans-serif",
+        fontSize: "18px",
+        color: "#2b2a22",
+        backgroundColor: "#bcc87e",
+        padding: { x: 16, y: 8 },
+      })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+
+    settingsButton.on("pointerdown", () => {
+      this.scene.start("Settings");
+    });
+    settingsButton.on("pointerover", () => settingsButton.setBackgroundColor("#9aa85c"));
+    settingsButton.on("pointerout", () => settingsButton.setBackgroundColor("#bcc87e"));
 
     // Mute toggle in the top-right corner.
     const muteButton = this.add

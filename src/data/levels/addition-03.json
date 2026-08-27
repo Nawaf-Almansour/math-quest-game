@@ -1,0 +1,40 @@
+{
+  "levelId": "addition-03",
+  "world": "addition",
+  "difficulty": 3,
+  "mathSkill": "addition_to_15",
+  "maxTotal": 15,
+  "name": "1-3: Moving Platforms",
+  "primaryMechanic": "moving_platforms",
+  "secondaryMechanic": "timed_jumps",
+  "levelWidth": 2400,
+  "levelHeight": 540,
+  "groundY": 448,
+  "spawn": { "x": 80, "y": 400 },
+  "platforms": [
+    { "x": 300, "y": 340, "tiles": 2 },
+    { "x": 600, "y": 260, "tiles": 2, "type": "moving", "moving": { "axis": "horizontal", "distance": 150, "durationMs": 3000 } },
+    { "x": 1000, "y": 200, "tiles": 2, "type": "moving", "moving": { "axis": "vertical", "distance": 100, "durationMs": 2500 } },
+    { "x": 1400, "y": 300, "tiles": 3 },
+    { "x": 1800, "y": 220, "tiles": 2, "type": "falling" }
+  ],
+  "groundGaps": [
+    { "startX": 500, "endX": 700 },
+    { "startX": 1200, "endX": 1380 },
+    { "startX": 1600, "endX": 1760 }
+  ],
+  "gapAnswerChallenge": { "x": 1300, "y": 376 },
+  "checkpoints": [
+    { "x": 900, "y": 400 },
+    { "x": 1500, "y": 400 }
+  ],
+  "enemies": [
+    { "type": "beetle", "x": 400, "y": 448, "patrolRange": 40, "carriesQuestion": true, "mathDifficulty": 2 },
+    { "type": "scorpion", "x": 1450, "y": 448, "patrolRange": 80, "carriesQuestion": true, "mathDifficulty": 3 }
+  ],
+  "secrets": [
+    { "type": "collectible", "x": 1020, "y": 160, "reward": 10 },
+    { "type": "hidden_block", "x": 1820, "y": 180, "reward": 15 }
+  ],
+  "finish": { "x": 2300, "y": 384 }
+}

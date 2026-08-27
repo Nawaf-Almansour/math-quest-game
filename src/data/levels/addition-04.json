@@ -1,0 +1,55 @@
+{
+  "levelId": "addition-04",
+  "world": "addition",
+  "difficulty": 4,
+  "mathSkill": "addition_to_20",
+  "maxTotal": 20,
+  "name": "1-4: Math Monsters",
+  "primaryMechanic": "enemy_combat_with_math",
+  "secondaryMechanic": "shield_guards",
+  "levelWidth": 2600,
+  "levelHeight": 540,
+  "groundY": 448,
+  "spawn": { "x": 80, "y": 400 },
+  "platforms": [
+    { "x": 300, "y": 340, "tiles": 2 },
+    { "x": 600, "y": 260, "tiles": 3 },
+    { "x": 1000, "y": 320, "tiles": 2, "type": "moving", "moving": { "axis": "horizontal", "distance": 120, "durationMs": 2500 } },
+    { "x": 1400, "y": 240, "tiles": 2 },
+    { "x": 1800, "y": 300, "tiles": 3, "type": "falling" },
+    { "x": 2100, "y": 200, "tiles": 2 }
+  ],
+  "groundGaps": [
+    { "startX": 500, "endX": 564 },
+    { "startX": 850, "endX": 980 },
+    { "startX": 1250, "endX": 1380 },
+    { "startX": 1700, "endX": 1764 }
+  ],
+  "gapAnswerChallenge": { "x": 1315, "y": 376 },
+  "checkpoints": [
+    { "x": 800, "y": 400 },
+    { "x": 1500, "y": 400 },
+    { "x": 2000, "y": 400 }
+  ],
+  "enemies": [
+    { "type": "beetle", "x": 400, "y": 448, "patrolRange": 50, "carriesQuestion": true, "mathDifficulty": 2 },
+    { "type": "scorpion", "x": 750, "y": 448, "patrolRange": 60, "carriesQuestion": true, "mathDifficulty": 3 },
+    { "type": "falcon", "x": 1100, "y": 200, "carriesQuestion": false },
+    { "type": "shield_guard", "x": 1600, "y": 448, "patrolRange": 50, "carriesQuestion": true, "mathDifficulty": 4 }
+  ],
+  "hazards": [
+    { "type": "spikes", "x": 915, "y": 460, "width": 65, "height": 16 }
+  ],
+  "secrets": [
+    { "type": "collectible", "x": 620, "y": 220, "reward": 10 },
+    { "type": "hidden_block", "x": 1420, "y": 200, "reward": 15 },
+    { "type": "collectible", "x": 2120, "y": 160, "reward": 20 }
+  ],
+  "cameraZones": [
+    {
+      "trigger": { "x": 1550, "y": 300, "width": 200, "height": 200 },
+      "target": { "x": 1500, "y": 200, "width": 600, "height": 400 }
+    }
+  ],
+  "finish": { "x": 2500, "y": 384 }
+}

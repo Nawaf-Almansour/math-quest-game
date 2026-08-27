@@ -1,10 +1,13 @@
 import Phaser from "phaser";
 import { generatePixelTextures } from "../art/pixelArt.ts";
+import { generateAnimationTextures, createAnimations } from "../art/animationFrames.ts";
+import { generateBackdropTextures } from "../art/SaudiBackdrop.ts";
 
 /**
  * Builds all sprite textures from the pixel-art definitions in
- * `game/art/pixelArt.ts`, and shows a loading bar wired to Phaser's loader
- * for when streamed assets (audio, fonts) are added.
+ * `game/art/pixelArt.ts` and `game/art/animationFrames.ts`, then creates
+ * Phaser animations. Shows a loading bar wired to Phaser's loader for when
+ * streamed assets (audio, fonts) are added.
  */
 export class PreloadScene extends Phaser.Scene {
   constructor() {
@@ -27,6 +30,9 @@ export class PreloadScene extends Phaser.Scene {
 
   create(): void {
     generatePixelTextures(this);
+    generateAnimationTextures(this);
+    generateBackdropTextures(this);
+    createAnimations(this);
     this.scene.start("MainMenu");
   }
 }

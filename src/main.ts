@@ -2,6 +2,8 @@ import Phaser from "phaser";
 import { BootScene } from "./game/scenes/BootScene.ts";
 import { PreloadScene } from "./game/scenes/PreloadScene.ts";
 import { MainMenuScene } from "./game/scenes/MainMenuScene.ts";
+import { LevelSelectScene } from "./game/scenes/LevelSelectScene.ts";
+import { SettingsScene } from "./game/scenes/SettingsScene.ts";
 import { LevelScene } from "./game/scenes/LevelScene.ts";
 import { ResultsScene } from "./game/scenes/ResultsScene.ts";
 import { EndlessScene } from "./game/scenes/EndlessScene.ts";
@@ -28,7 +30,7 @@ const config: Phaser.Types.Core.GameConfig = {
   fps: {
     target: 60,
   },
-  scene: [BootScene, PreloadScene, MainMenuScene, EndlessScene, GameOverScene, LevelScene, ResultsScene],
+  scene: [BootScene, PreloadScene, MainMenuScene, LevelSelectScene, SettingsScene, EndlessScene, GameOverScene, LevelScene, ResultsScene],
 };
 
 new Phaser.Game(config);

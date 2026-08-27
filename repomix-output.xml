@@ -1,0 +1,3268 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  favicon.svg
+  math-quest.png
+src/
+  audio/
+    AudioManager.ts
+    sfx.ts
+  data/
+    levels/
+      addition-01.json
+  game/
+    art/
+      pixelArt.ts
+    entities/
+      Monster.ts
+      Player.ts
+    levels/
+      LevelData.ts
+    mechanics/
+      AnswerPlatforms.ts
+    scenes/
+      BootScene.ts
+      EndlessScene.ts
+      GameOverScene.ts
+      LevelScene.ts
+      MainMenuScene.ts
+      PreloadScene.ts
+      ResultsScene.ts
+    systems/
+      Feedback.ts
+      FpsMonitor.ts
+      InputManager.ts
+  math/
+    generator/
+      additionGenerator.ts
+      random.ts
+    types.ts
+  ui/
+    TouchControls.ts
+  main.ts
+  style.css
+.gitignore
+AGENTS.md
+index.html
+package.json
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="src/audio/AudioManager.ts">
+import { playTone, playNoise, type WaveType } from "./sfx.ts";
+
+/**
+ * Procedurally-generated audio for Math Quest. No binary sound files — every
+ * effect and the background music loop are synthesised with the Web Audio API,
+ * matching the project's "everything in code" art philosophy.
+ *
+ * A single shared instance lives on `game.registry` (key "audio") so any scene
+ * can reach it via `this.game.registry.get("audio")`.
+ */
+export class AudioManager {
+  private ctx: AudioContext | null = null;
+  private masterGain: GainNode | null = null;
+  private musicGain: GainNode | null = null;
+  private musicTimer: number | null = null;
+  private musicStep = 0;
+  private muted = false;
+  private musicVolume = 0.18;
+  private sfxVolume = 0.25;
+
+  /** Lazily create the AudioContext (browsers require a user gesture first). */
+  private ensureContext(): AudioContext | null {
+    if (this.ctx) return this.ctx;
+    const Ctor: typeof AudioContext | undefined =
+      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return null;
+    this.ctx = new Ctor();
+    this.masterGain = this.ctx.createGain();
+    this.masterGain.gain.value = this.muted ? 0 : 1;
+    this.masterGain.connect(this.ctx.destination);
+    this.musicGain = this.ctx.createGain();
+    this.musicGain.gain.value = this.musicVolume;
+    this.musicGain.connect(this.masterGain);
+    return this.ctx;
+  }
+
+  /** Resume the context after a user gesture (click/keydown). Safe to call repeatedly. */
+  resume(): void {
+    const ctx = this.ensureContext();
+    if (ctx && ctx.state === "suspended") void ctx.resume();
+  }
+
+  isMuted(): boolean {
+    return this.muted;
+  }
+
+  toggleMute(): boolean {
+    this.muted = !this.muted;
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setValueAtTime(this.muted ? 0 : 1, this.ctx.currentTime);
+    }
+    return this.muted;
+  }
+
+  // --- One-shot SFX -------------------------------------------------------
+
+  playJump(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playTone(ctx, { type: "square", fromHz: 220, toHz: 440, durationMs: 90, volume: this.sfxVolume });
+  }
+
+  playAirJump(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playTone(ctx, { type: "triangle", fromHz: 330, toHz: 660, durationMs: 110, volume: this.sfxVolume });
+  }
+
+  playLand(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playNoise(ctx, { durationMs: 70, volume: this.sfxVolume * 0.6, lowpassHz: 800 });
+  }
+
+  playDash(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playNoise(ctx, { durationMs: 120, volume: this.sfxVolume * 0.5, lowpassHz: 2000 });
+    playTone(ctx, { type: "sawtooth", fromHz: 180, toHz: 540, durationMs: 120, volume: this.sfxVolume * 0.4 });
+  }
+
+  playCoin(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playTone(ctx, { type: "sine", fromHz: 880, durationMs: 60, volume: this.sfxVolume });
+    playTone(ctx, { type: "sine", fromHz: 1320, durationMs: 90, volume: this.sfxVolume, delayMs: 55 });
+  }
+
+  playDefeat(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    // Quick descending arpeggio + a noise puff.
+    playTone(ctx, { type: "square", fromHz: 660, durationMs: 70, volume: this.sfxVolume });
+    playTone(ctx, { type: "square", fromHz: 440, durationMs: 70, volume: this.sfxVolume, delayMs: 60 });
+    playTone(ctx, { type: "square", fromHz: 220, toHz: 110, durationMs: 140, volume: this.sfxVolume, delayMs: 120 });
+    playNoise(ctx, { durationMs: 120, volume: this.sfxVolume * 0.4, lowpassHz: 1000, delayMs: 60 });
+  }
+
+  playDamage(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playNoise(ctx, { durationMs: 220, volume: this.sfxVolume * 0.7, lowpassHz: 600 });
+    playTone(ctx, { type: "sawtooth", fromHz: 200, toHz: 60, durationMs: 240, volume: this.sfxVolume * 0.6 });
+  }
+
+  playWrong(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playTone(ctx, { type: "sawtooth", fromHz: 300, toHz: 120, durationMs: 260, volume: this.sfxVolume * 0.7 });
+  }
+
+  playCorrect(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    playTone(ctx, { type: "sine", fromHz: 660, durationMs: 80, volume: this.sfxVolume });
+    playTone(ctx, { type: "sine", fromHz: 990, durationMs: 120, volume: this.sfxVolume, delayMs: 70 });
+  }
+
+  playLucky(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const notes = [523, 659, 784, 1047];
+    notes.forEach((f, i) =>
+      playTone(ctx, { type: "triangle", fromHz: f, durationMs: 110, volume: this.sfxVolume, delayMs: i * 80 }),
+    );
+  }
+
+  // --- Background music ---------------------------------------------------
+
+  /** A fast, upbeat arpeggio loop. Tempo scales with `tempoBpm`. */
+  startMusic(tempoBpm = 132): void {
+    const ctx = this.ensureContext();
+    if (!ctx || this.musicTimer !== null) return;
+    const stepMs = 60000 / tempoBpm / 2; // eighth notes
+    // A minor-ish progression, bright enough to feel energetic.
+    const pattern: { freq: number; type: WaveType }[] = [
+      { freq: 330, type: "square" },
+      { freq: 440, type: "square" },
+      { freq: 523, type: "triangle" },
+      { freq: 659, type: "triangle" },
+      { freq: 440, type: "square" },
+      { freq: 523, type: "triangle" },
+      { freq: 392, type: "square" },
+      { freq: 587, type: "triangle" },
+    ];
+    const tick = () => {
+      if (!this.ctx || !this.musicGain) return;
+      const note = pattern[this.musicStep % pattern.length];
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      osc.type = note.type;
+      osc.frequency.value = note.freq;
+      const g = this.ctx.createGain();
+      const dur = stepMs / 1000 * 0.9;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.5, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(g).connect(this.musicGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+      // Soft bass pulse on the downbeat.
+      if (this.musicStep % 4 === 0) {
+        const bass = this.ctx.createOscillator();
+        bass.type = "sine";
+        bass.frequency.value = note.freq / 4;
+        const bg = this.ctx.createGain();
+        bg.gain.setValueAtTime(0.0001, now);
+        bg.gain.exponentialRampToValueAtTime(0.6, now + 0.02);
+        bg.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.4);
+        bass.connect(bg).connect(this.musicGain);
+        bass.start(now);
+        bass.stop(now + dur * 1.4 + 0.02);
+      }
+      this.musicStep++;
+    };
+    tick();
+    this.musicTimer = window.setInterval(tick, stepMs);
+  }
+
+  stopMusic(): void {
+    if (this.musicTimer !== null) {
+      window.clearInterval(this.musicTimer);
+      this.musicTimer = null;
+    }
+  }
+}
+</file>
+
+<file path="src/audio/sfx.ts">
+/**
+ * Low-level Web Audio helpers for synthesising short sound effects without
+ * any binary asset files. Every effect is a one-shot oscillator/noise burst
+ * with an envelope, so they're cheap to fire and need no decoding.
+ */
+
+export type WaveType = "sine" | "square" | "sawtooth" | "triangle";
+
+/** Play a single oscillator note with an exponential decay envelope. */
+export function playTone(
+  ctx: AudioContext,
+  opts: {
+    type: WaveType;
+    fromHz: number;
+    toHz?: number;
+    durationMs: number;
+    volume?: number;
+    delayMs?: number;
+  },
+): void {
+  const now = ctx.currentTime + (opts.delayMs ?? 0) / 1000;
+  const dur = opts.durationMs / 1000;
+  const vol = opts.volume ?? 0.2;
+
+  const osc = ctx.createOscillator();
+  osc.type = opts.type;
+  osc.frequency.setValueAtTime(opts.fromHz, now);
+  if (opts.toHz !== undefined) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(1, opts.toHz), now + dur);
+  }
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(vol, now + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + dur + 0.02);
+}
+
+/** A short burst of white noise (used for damage / impact). */
+export function playNoise(
+  ctx: AudioContext,
+  opts: {
+    durationMs: number;
+    volume?: number;
+    lowpassHz?: number;
+    delayMs?: number;
+  },
+): void {
+  const now = ctx.currentTime + (opts.delayMs ?? 0) / 1000;
+  const dur = opts.durationMs / 1000;
+  const vol = opts.volume ?? 0.2;
+
+  const frames = Math.floor(ctx.sampleRate * dur);
+  const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < frames; i++) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / frames);
+  }
+
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = opts.lowpassHz ?? 1200;
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(vol, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+  src.connect(filter).connect(gain).connect(ctx.destination);
+  src.start(now);
+  src.stop(now + dur + 0.02);
+}
+</file>
+
+<file path="src/data/levels/addition-01.json">
+{
+  "levelId": "addition-01",
+  "world": "addition",
+  "difficulty": 1,
+  "mathSkill": "addition_to_15",
+  "maxTotal": 15,
+  "levelWidth": 1700,
+  "levelHeight": 480,
+  "groundY": 448,
+  "groundGap": { "startX": 1280, "endX": 1504 },
+  "platforms": [
+    { "x": 300, "y": 340, "tiles": 3 },
+    { "x": 600, "y": 260, "tiles": 2 }
+  ],
+  "gapAnswerChallenge": { "x": 880, "y": 376 },
+  "finish": { "x": 1600, "y": 384 }
+}
+</file>
+
+<file path="src/game/art/pixelArt.ts">
+import Phaser from "phaser";
+
+/**
+ * Hand-authored pixel art, defined as character maps and rendered to Phaser
+ * textures at boot. Keeping the art in code (rather than binary PNGs) means
+ * sprites stay diffable, editable and need no asset pipeline.
+ *
+ * Palette follows the game's retro Saudi-platformer art direction:
+ * lime sky, red-clay ground with olive grass caps, and a thobe + shemagh hero.
+ */
+export const PALETTE: Record<string, string> = {
+  // Structure / outlines
+  k: "#2b2a22", // ink outline
+  n: "#3f4632", // deep shadow
+  // Ground
+  r: "#d9483c", // red clay
+  x: "#b83a30", // red clay shadow
+  o: "#9aa85c", // olive grass
+  l: "#bcc87e", // olive highlight
+  // Pipe
+  q: "#7d8a55",
+  Q: "#cfd8a8",
+  e: "#55613a",
+  // Stone brick
+  s: "#7a7a70",
+  S: "#98988c",
+  t: "#4d4d46",
+  // Gold / question block / coin
+  g: "#d99a33",
+  G: "#f2c76a",
+  y: "#8a5f1a",
+  // Character
+  R: "#d8443a", // shemagh red
+  W: "#f5efe2", // shemagh white
+  C: "#efe7d5", // thobe cream
+  D: "#d3c9b2", // thobe shadow
+  A: "#c9a173", // skin
+  B: "#1e1b17", // sandals / agal
+  // Sky extras
+  w: "#f7f1e1", // cloud cream
+  v: "#2f9e5b", // flag green
+  V: "#57c085", // flag green light
+  c: "#4bbccd", // teal accent
+  P: "#7c3aed", // lucky box purple
+  b: "#6ba8d4", // rain drop blue
+};
+
+export const SKY_COLOR = "#dbe86b";
+export const TEAL_ACCENT = "#4bbccd";
+
+export interface SpriteDef {
+  key: string;
+  /** Each pixel is drawn as a scale x scale square. */
+  scale: number;
+  rows: string[];
+}
+
+/** Space characters are left transparent. */
+export const SPRITES: SpriteDef[] = [
+  {
+    // Hero: thobe + red shemagh, 16x24 logical pixels -> 32x48 texture.
+    key: "player",
+    scale: 2,
+    rows: [
+      "                ",
+      "     kkkkkk     ",
+      "    kBBBBBBk    ",
+      "   kRWRRWRRWk   ",
+      "   kRRWRRWRRk   ",
+      "   kRAAAAAARk   ",
+      "   kRAAAAAARk   ",
+      "   kRAkAAkARk   ",
+      "   kRAAAAAARk   ",
+      "   kRAAkkAARk   ",
+      "   kRRAAAARRk   ",
+      "    kRRRRRRk    ",
+      "    kCCCCCCk    ",
+      "   kCCCCCCCCk   ",
+      "   kCCCDCCCCk   ",
+      "   kCCCDCCCCk   ",
+      "   kCCCDCCCCk   ",
+      "   kCCCDCCCCk   ",
+      "   kCCCDCCCCk   ",
+      "   kCCCCCCCCk   ",
+      "    kCCCCCCk    ",
+      "    kCC  CCk    ",
+      "    BBB  BBB    ",
+      "   kBBk  kBBk   ",
+    ],
+  },
+  {
+    // Ground: olive grass cap with scalloped edge over red clay. 16x16 -> 64x64.
+    key: "groundTile",
+    scale: 4,
+    rows: [
+      "nnnnnnnnnnnnnnnn",
+      "llllllllllllllll",
+      "oooooooooooooooo",
+      "oooooooooooooooo",
+      "ooorooorooorooor",
+      "rrrrrrrrrrrrrrrr",
+      "rrrrrxrrrrrrxrrr",
+      "rrrrrrrrrrrrrrrr",
+      "rrxrrrrrrxrrrrrr",
+      "rrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrxrr",
+      "rrrxrrrrrrrrrrrr",
+      "rrrrrrrrrxrrrrrr",
+      "rrrrrrrrrrrrrrrr",
+      "rrrrrxrrrrrrrrrr",
+      "xxxxxxxxxxxxxxxx",
+    ],
+  },
+  {
+    // Floating platform: grass cap with shadowed underside. 16x6 -> 64x24.
+    key: "platformTile",
+    scale: 4,
+    rows: [
+      "nnnnnnnnnnnnnnnn",
+      "llllllllllllllll",
+      "oooooooooooooooo",
+      "oooooooooooooooo",
+      "oooooooooooooooo",
+      "nnnnnnnnnnnnnnnn",
+    ],
+  },
+  {
+    // Answer platform: gold block bar. 20x5 -> 80x20.
+    key: "answerPlatform",
+    scale: 4,
+    rows: [
+      "yyyyyyyyyyyyyyyyyyyy",
+      "yGGGGGGGGGGGGGGGGGGy",
+      "yggggggggggggggggggy",
+      "yggggggggggggggggggy",
+      "yyyyyyyyyyyyyyyyyyyy",
+    ],
+  },
+  {
+    // Coin. 8x8 -> 16x16.
+    key: "coin",
+    scale: 2,
+    rows: [
+      "  yyyy  ",
+      " yGGGGy ",
+      "yGGGGGGy",
+      "yGGgGGGy",
+      "yGGgGGGy",
+      "yGGGGGGy",
+      " yGGGGy ",
+      "  yyyy  ",
+    ],
+  },
+  {
+    // Finish flag. 10x16 -> 40x64.
+    key: "finishFlag",
+    scale: 4,
+    rows: [
+      "kss       ",
+      "kssvvvvvv ",
+      "kssvvvvvvv",
+      "kssvvVvvvv",
+      "kssvvVVvvv",
+      "kssvvVvvv ",
+      "kssvvvvv  ",
+      "kssvvv    ",
+      "kss       ",
+      "kss       ",
+      "kss       ",
+      "kss       ",
+      "kss       ",
+      "kss       ",
+      "kssk      ",
+      "kkkk      ",
+    ],
+  },
+  {
+    // Cloud. 16x8 -> 64x32.
+    key: "cloud",
+    scale: 4,
+    rows: [
+      "     wwww       ",
+      "   wwwwwwww     ",
+      "  wwwwwwwwww w  ",
+      " wwwwwwwwwwwwww ",
+      "wwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwww",
+      " wwwwwwwwwwwwww ",
+      "  nnnnnnnnnnnn  ",
+    ],
+  },
+  {
+    // Rain cloud: darker grey underside with rain drops. 16x10 -> 64x40.
+    // Wider/taller than the plain cloud to read as a heavy storm cloud.
+    key: "rainCloud",
+    scale: 4,
+    rows: [
+      "      wwww       ",
+      "   wwwwwwwwww    ",
+      "  wwwwwwwwwwww   ",
+      " wwwwwwwwwwwwww  ",
+      "wwwwwwwwwwwwwwww ",
+      " nnnnnnnnnnnnnnn ",
+      "  nnnnnnnnnnnn   ",
+      "  b b  b b  b b  ",
+      " b   b   b   b   ",
+      "  b   b   b   b  ",
+    ],
+  },
+  {
+    // Rain drop. 4x8 -> 8x16. Small teardrop shape.
+    key: "rainDrop",
+    scale: 2,
+    rows: [
+      " bb ",
+      " bbb",
+      "bbbb",
+      "bbbb",
+      "bbbb",
+      "bbbb",
+      " bbb",
+      " bb ",
+    ],
+  },
+  {
+    // Decorative pipe. 16x24 -> 64x96.
+    key: "pipe",
+    scale: 4,
+    rows: [
+      "eeeeeeeeeeeeeeee",
+      "eqqQQqqqqqqqqqqe",
+      "eqqQQqqqqqqqqqqe",
+      "eeeeeeeeeeeeeeee",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eqqQQqqqqqqqqe ",
+      " eeeeeeeeeeeeee ",
+    ],
+  },
+  {
+    // Stone brick block. 8x8 -> 32x32.
+    key: "brickBlock",
+    scale: 4,
+    rows: [
+      "tttttttt",
+      "tSSStSSS",
+      "tssstsss",
+      "tttttttt",
+      "SStSSSSt",
+      "sstsssst",
+      "tttttttt",
+      "tttttttt",
+    ],
+  },
+  {
+    // Question block. 8x8 -> 32x32.
+    key: "questionBlock",
+    scale: 4,
+    rows: [
+      "yyyyyyyy",
+      "yGGGGGGy",
+      "yGyyyyGy",
+      "yGGGyyGy",
+      "yGGyyGGy",
+      "yGGyGGGy",
+      "yGGyGGGy",
+      "yyyyyyyy",
+    ],
+  },
+  {
+    // Desert critter (goomba-like): 16x16 -> 32x32. Brown shell, yellow eyes,
+    // little legs, angry brow. Same texture size as a ground tile so it sits
+    // neatly on top of one.
+    key: "critter",
+    scale: 2,
+    rows: [
+      "                ",
+      "                ",
+      "      kkkk      ",
+      "    kkxxxxkk    ",
+      "   kxxxxxxxxk   ",
+      "  kxxGGxxGGxxk  ",
+      "  kxxGkxxkGxxk  ",
+      "  kxxxxxxxxxxk  ",
+      "  kxxxxxxxxxxk  ",
+      "  kxxxxxxxxxxk  ",
+      "   kxxxxxxxxk   ",
+      "   kxxxxxxxxk   ",
+      "    kkxxxxkk    ",
+      "   BB  BB  BB   ",
+      "  kBBk kBBk kBk ",
+      "  kkk  kkk  kkk ",
+    ],
+  },
+  {
+    // Heart (life icon). 8x7 -> 16x14.
+    key: "heart",
+    scale: 2,
+    rows: [
+      " RR RR ",
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      " RRRRR ",
+      "  RRR  ",
+      "   R   ",
+    ],
+  },
+  {
+    // Lucky box: sparkly purple/gold mystery block. 8x8 -> 32x32.
+    // Distinct from the yellow question block — this one is violet with a
+    // golden star, signalling "random reward".
+    key: "luckyBox",
+    scale: 4,
+    rows: [
+      "kkkkkkkk",
+      "kPPPPPPk",
+      "kPGGGGGk",
+      "kPGkGGGk",
+      "kPGGGkGk",
+      "kPGkGGGk",
+      "kPGGGGGk",
+      "kkkkkkkk",
+    ],
+  },
+  {
+    // Tiny 2x2 particle for burst effects. White so it can be tinted.
+    key: "particle",
+    scale: 2,
+    rows: [
+      "ww",
+      "ww",
+    ],
+  },
+];
+
+/** Renders every sprite definition into the scene's texture manager. */
+export function generatePixelTextures(scene: Phaser.Scene): void {
+  const graphics = scene.make.graphics({ x: 0, y: 0 });
+
+  for (const sprite of SPRITES) {
+    const width = sprite.rows[0].length;
+    graphics.clear();
+
+    sprite.rows.forEach((row, y) => {
+      if (row.length !== width) {
+        throw new Error(`Sprite "${sprite.key}" row ${y} is ${row.length} px wide, expected ${width}.`);
+      }
+      for (let x = 0; x < row.length; x++) {
+        const color = PALETTE[row[x]];
+        if (!color) continue; // spaces (and unknown chars) stay transparent
+        graphics.fillStyle(Phaser.Display.Color.HexStringToColor(color).color, 1);
+        graphics.fillRect(x * sprite.scale, y * sprite.scale, sprite.scale, sprite.scale);
+      }
+    });
+
+    graphics.generateTexture(sprite.key, width * sprite.scale, sprite.rows.length * sprite.scale);
+  }
+
+  graphics.destroy();
+}
+</file>
+
+<file path="src/game/entities/Monster.ts">
+import Phaser from "phaser";
+import type { MathQuestion } from "../../math/types.ts";
+import { AnswerPlatforms } from "../mechanics/AnswerPlatforms.ts";
+import type { AudioManager } from "../../audio/AudioManager.ts";
+
+export interface MonsterCallbacks {
+  onDefeated: (monster: Monster) => void;
+  onHit: (monster: Monster) => void;
+  onWrongAnswer: (monster: Monster) => void;
+}
+
+/**
+ * A desert critter that patrols a horizontal range and carries a math
+ * question. Floating answer platforms hover above it; the player must jump
+ * onto the platform holding the correct answer to defeat it. Touching the
+ * critter from the side costs the player a life.
+ */
+export class Monster extends Phaser.Physics.Arcade.Sprite {
+  declare body: Phaser.Physics.Arcade.Body;
+
+  private readonly patrolMin: number;
+  private readonly patrolMax: number;
+  private readonly speed: number;
+  private readonly callbacks: MonsterCallbacks;
+  private answerPlatforms: AnswerPlatforms;
+  private defeated = false;
+  private hitCooldown = 0;
+  private groundCollider?: Phaser.Physics.Arcade.Collider;
+  private playerCollider?: Phaser.Physics.Arcade.Collider;
+  private audio?: AudioManager;
+
+  constructor(
+    scene: Phaser.Scene,
+    x: number,
+    y: number,
+    question: MathQuestion,
+    patrolRange: number,
+    callbacks: MonsterCallbacks,
+  ) {
+    super(scene, x, y, "critter");
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+
+    this.setOrigin(0.5, 1).setDepth(5);
+    this.body.setSize(this.width * 0.7, this.height * 0.7);
+    this.body.setOffset(this.width * 0.15, this.height * 0.3);
+    this.setCollideWorldBounds(false);
+    this.body.setAllowGravity(true);
+
+    this.callbacks = callbacks;
+    this.speed = 75;
+    this.audio = scene.game.registry.get("audio") as AudioManager | undefined;
+    this.patrolMin = x - patrolRange;
+    this.patrolMax = x + patrolRange;
+    this.setVelocityX(this.speed);
+
+    // Answer platforms float above the critter, low enough for the player's
+    // jump (~98px at JUMP_VELOCITY -420 / gravity 900) to comfortably reach.
+    const platformY = y - this.height - 60;
+    const platformXStart = x;
+    this.answerPlatforms = new AnswerPlatforms(scene, question, platformY, platformXStart, 130, {
+      onCorrect: () => this.defeat(),
+      onIncorrect: () => {
+        if (this.defeated) return;
+        this.callbacks.onWrongAnswer(this);
+      },
+    });
+  }
+
+  registerCollisions(
+    player: Phaser.Physics.Arcade.Sprite,
+    ground: Phaser.Physics.Arcade.StaticGroup,
+  ): void {
+    this.groundCollider = this.scene.physics.add.collider(this, ground);
+    this.answerPlatforms.registerCollision(player);
+    // Solid collider: the player can't walk through the monster. Landing on
+    // top is a safe stomp (bounce); hitting it from the side damages the
+    // player. This avoids the pass-through overlap edge cases entirely.
+    this.playerCollider = this.scene.physics.add.collider(
+      player,
+      this,
+      (playerObj, monsterObj) => this.handlePlayerCollision(playerObj as Phaser.Physics.Arcade.Sprite, monsterObj as Phaser.Physics.Arcade.Sprite),
+    );
+  }
+
+  private handlePlayerCollision(
+    player: Phaser.Physics.Arcade.Sprite,
+    _monster: Phaser.Physics.Arcade.Sprite,
+  ): void {
+    if (this.defeated) return;
+    const playerBody = player.body as Phaser.Physics.Arcade.Body;
+    // Landing on top of the monster: safe bounce, no damage. Only the
+    // answer-platform logic above can defeat the monster.
+    if (playerBody.touching.down) {
+      player.setVelocityY(-300);
+      return;
+    }
+    // Side hit: damage the player.
+    if (this.hitCooldown > 0) return;
+    this.hitCooldown = 800;
+    this.callbacks.onHit(this);
+  }
+
+  private defeat(): void {
+    if (this.defeated) return;
+    this.defeated = true;
+    this.answerPlatforms.destroy();
+    this.audio?.playDefeat();
+    this.scene.tweens.add({
+      targets: this,
+      scaleY: 0.2,
+      alpha: 0,
+      duration: 250,
+      onComplete: () => {
+        this.callbacks.onDefeated(this);
+        this.destroy();
+      },
+    });
+  }
+
+  update(_time: number, deltaMs: number): void {
+    if (this.defeated) return;
+    if (this.hitCooldown > 0) this.hitCooldown -= deltaMs;
+
+    if (this.x <= this.patrolMin && this.body.velocity.x < 0) {
+      this.setVelocityX(this.speed);
+      this.setFlipX(false);
+    } else if (this.x >= this.patrolMax && this.body.velocity.x > 0) {
+      this.setVelocityX(-this.speed);
+      this.setFlipX(true);
+    }
+  }
+
+  destroy(fromScene?: boolean): boolean {
+    // Colliders/answer platforms must be torn down before the sprite itself
+    // is destroyed, otherwise Phaser tries to access a null scene. Guard
+    // against a scene that has already shut down.
+    if (this.scene) {
+      this.groundCollider?.destroy();
+      this.playerCollider?.destroy();
+    }
+    this.groundCollider = undefined;
+    this.playerCollider = undefined;
+    this.answerPlatforms.destroy();
+    super.destroy(fromScene);
+    return true;
+  }
+}
+</file>
+
+<file path="src/game/entities/Player.ts">
+import Phaser from "phaser";
+import type { InputManager } from "../systems/InputManager.ts";
+import type { AudioManager } from "../../audio/AudioManager.ts";
+
+const MOVE_SPEED = 250;
+const ACCELERATION = 1500;
+const DRAG = 1200;
+const JUMP_VELOCITY = -490;
+const AIR_JUMP_VELOCITY = -410;
+const MAX_AIR_JUMPS = 2;
+const COYOTE_TIME_MS = 100;
+const JUMP_BUFFER_MS = 120;
+const DASH_SPEED = 480;
+const DASH_DURATION_MS = 160;
+const DASH_COOLDOWN_MS = 600;
+
+/**
+ * The player-controlled character. Handles horizontal movement with
+ * acceleration/drag, jumping with coyote time + jump buffering, an
+ * air-dash for extra excitement, squash & stretch on jump/land, and
+ * exposes simple state for the animation controller to consume later.
+ */
+export class Player extends Phaser.Physics.Arcade.Sprite {
+  declare body: Phaser.Physics.Arcade.Body;
+
+  private timeSinceGrounded = Number.POSITIVE_INFINITY;
+  private timeSinceJumpPressed = Number.POSITIVE_INFINITY;
+  private airJumpsUsed = 0;
+  /** Bumped when an air jump fires, so scenes can play a particle effect. */
+  airJumpedThisFrame = false;
+  /** Bumped when a dash fires this frame, so scenes can play a particle effect. */
+  dashedThisFrame = false;
+
+  private dashTimeLeft = 0;
+  private dashCooldownLeft = 0;
+  private dashDir = 1;
+  private wasOnGround = true;
+  private audio?: AudioManager;
+
+  constructor(scene: Phaser.Scene, x: number, y: number, texture: string) {
+    super(scene, x, y, texture);
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+
+    this.setCollideWorldBounds(true);
+    this.setMaxVelocity(MOVE_SPEED, 900);
+    this.setDragX(DRAG);
+    this.body.setSize(this.width * 0.6, this.height * 0.9);
+    this.audio = scene.game.registry.get("audio") as AudioManager | undefined;
+  }
+
+  update(input: ReturnType<InputManager["getState"]>, deltaMs: number): void {
+    const onGround = this.body.blocked.down || this.body.touching.down;
+    this.airJumpedThisFrame = false;
+    this.dashedThisFrame = false;
+
+    if (onGround) this.airJumpsUsed = 0;
+
+    this.timeSinceGrounded = onGround ? 0 : this.timeSinceGrounded + deltaMs;
+    this.timeSinceJumpPressed = input.jumpJustPressed ? 0 : this.timeSinceJumpPressed + deltaMs;
+
+    if (this.dashCooldownLeft > 0) this.dashCooldownLeft -= deltaMs;
+
+    // --- Dash -----------------------------------------------------------
+    if (input.dashJustPressed && this.dashCooldownLeft <= 0 && this.dashTimeLeft <= 0) {
+      this.dashDir = input.left && !input.right ? -1 : input.right && !input.left ? 1 : this.flipX ? -1 : 1;
+      this.dashTimeLeft = DASH_DURATION_MS;
+      this.dashCooldownLeft = DASH_COOLDOWN_MS;
+      this.dashedThisFrame = true;
+      this.audio?.playDash();
+    }
+
+    if (this.dashTimeLeft > 0) {
+      this.dashTimeLeft -= deltaMs;
+      // During a dash, override horizontal motion and reduce gravity drag.
+      this.setVelocityX(this.dashDir * DASH_SPEED);
+      this.setMaxVelocity(DASH_SPEED, 900);
+    } else {
+      this.setMaxVelocity(MOVE_SPEED, 900);
+      if (input.left && !input.right) {
+        this.setAccelerationX(-ACCELERATION);
+        this.setFlipX(true);
+      } else if (input.right && !input.left) {
+        this.setAccelerationX(ACCELERATION);
+        this.setFlipX(false);
+      } else {
+        this.setAccelerationX(0);
+      }
+    }
+
+    const withinCoyoteWindow = this.timeSinceGrounded <= COYOTE_TIME_MS;
+    const jumpBuffered = this.timeSinceJumpPressed <= JUMP_BUFFER_MS;
+    const canGroundJump = jumpBuffered && withinCoyoteWindow;
+    const canAirJump = jumpBuffered && !onGround && !withinCoyoteWindow && this.airJumpsUsed < MAX_AIR_JUMPS;
+
+    if (canGroundJump) {
+      this.setVelocityY(JUMP_VELOCITY);
+      this.timeSinceGrounded = Number.POSITIVE_INFINITY;
+      this.timeSinceJumpPressed = Number.POSITIVE_INFINITY;
+      this.squashStretch(0.8, 1.2);
+      this.audio?.playJump();
+    } else if (canAirJump) {
+      this.setVelocityY(AIR_JUMP_VELOCITY);
+      this.airJumpsUsed++;
+      this.timeSinceJumpPressed = Number.POSITIVE_INFINITY;
+      this.airJumpedThisFrame = true;
+      this.squashStretch(0.85, 1.15);
+      this.audio?.playAirJump();
+    }
+
+    // Variable jump height: cut the jump short if the button is released early.
+    if (!input.jumpDown && this.body.velocity.y < 0) {
+      this.setVelocityY(this.body.velocity.y * 0.5);
+    }
+
+    // Landing detection -> squash + dust sound.
+    if (onGround && !this.wasOnGround) {
+      this.squashStretch(1.25, 0.75);
+      this.audio?.playLand();
+    }
+    this.wasOnGround = onGround;
+  }
+
+  /** A quick squash/stretch tween that eases back to (1,1). */
+  private squashStretch(scaleX: number, scaleY: number): void {
+    this.setScale(scaleX, scaleY);
+    this.scene.tweens.add({
+      targets: this,
+      scaleX: 1,
+      scaleY: 1,
+      duration: 150,
+      ease: "cubic.out",
+    });
+  }
+
+  get isFalling(): boolean {
+    return this.body.velocity.y > 10;
+  }
+
+  get isJumping(): boolean {
+    return this.body.velocity.y < -10;
+  }
+
+  get isMoving(): boolean {
+    return Math.abs(this.body.velocity.x) > 10;
+  }
+
+  get isDashing(): boolean {
+    return this.dashTimeLeft > 0;
+  }
+
+  respawnAt(x: number, y: number): void {
+    this.setPosition(x, y);
+    this.setVelocity(0, 0);
+    this.airJumpsUsed = 0;
+    this.dashTimeLeft = 0;
+    this.setScale(1, 1);
+  }
+}
+</file>
+
+<file path="src/game/levels/LevelData.ts">
+export interface PlatformSpec {
+  x: number;
+  y: number;
+  tiles: number;
+}
+
+export interface LevelData {
+  levelId: string;
+  world: string;
+  difficulty: number;
+  mathSkill: string;
+  maxTotal: number;
+  levelWidth: number;
+  levelHeight: number;
+  groundY: number;
+  /** Horizontal range with no ground tiles, forcing the player to cross it. */
+  groundGap: { startX: number; endX: number };
+  platforms: PlatformSpec[];
+  gapAnswerChallenge: { x: number; y: number };
+  finish: { x: number; y: number };
+}
+</file>
+
+<file path="src/game/mechanics/AnswerPlatforms.ts">
+import Phaser from "phaser";
+import type { MathQuestion } from "../../math/types.ts";
+
+export interface AnswerPlatformsCallbacks {
+  onCorrect: (question: MathQuestion) => void;
+  onIncorrect: (question: MathQuestion, chosen: number) => void;
+}
+
+/**
+ * Spawns one solid platform per answer choice for a MathQuestion, suspended
+ * over a pit. The player must jump and *land on top of* the platform holding
+ * the correct answer; landing on a wrong one makes it crumble away so the
+ * player falls back and can retry. This is the core "math-integrated
+ * gameplay" mechanic (Feature 8.1).
+ */
+export class AnswerPlatforms {
+  readonly group: Phaser.Physics.Arcade.StaticGroup;
+  private readonly scene: Phaser.Scene;
+  private readonly question: MathQuestion;
+  private readonly callbacks: AnswerPlatformsCallbacks;
+  private readonly equationText: Phaser.GameObjects.Text;
+  private resolved = false;
+  private destroyed = false;
+  private collider?: Phaser.Physics.Arcade.Collider;
+
+  constructor(
+    scene: Phaser.Scene,
+    question: MathQuestion,
+    spawnY: number,
+    spawnXStart: number,
+    spawnXGap: number,
+    callbacks: AnswerPlatformsCallbacks,
+  ) {
+    this.scene = scene;
+    this.question = question;
+    this.callbacks = callbacks;
+    this.group = scene.physics.add.staticGroup();
+
+    this.equationText = scene.add
+      .text(spawnXStart, spawnY - 96, `${question.operandA} + ${question.operandB} = ?`, {
+        fontFamily: "sans-serif",
+        fontSize: "28px",
+        color: "#ffffff",
+        backgroundColor: "#00000090",
+        padding: { x: 10, y: 6 },
+      })
+      .setOrigin(0.5);
+
+    question.choices.forEach((choice, index) => {
+      const x = spawnXStart + index * spawnXGap;
+      const platform = scene.physics.add.staticSprite(x, spawnY, "answerPlatform");
+      platform.setData("value", choice);
+      // One-way platform: the player can jump up through it from below and
+      // land on top, so every answer is reachable from the ground.
+      const platformBody = platform.body as Phaser.Physics.Arcade.StaticBody;
+      platformBody.checkCollision.down = false;
+      platformBody.checkCollision.left = false;
+      platformBody.checkCollision.right = false;
+      const label = scene.add
+        .text(x, spawnY + 26, String(choice), {
+          fontFamily: "sans-serif",
+          fontSize: "24px",
+          color: "#ffffff",
+          backgroundColor: "#00000070",
+          padding: { x: 6, y: 2 },
+        })
+        .setOrigin(0.5);
+      platform.setData("label", label);
+      this.group.add(platform);
+    });
+  }
+
+  /**
+   * Platforms are solid, so the player can stand on them. A choice only
+   * counts once the player actually lands on top of a platform.
+   */
+  registerCollision(player: Phaser.Physics.Arcade.Sprite): void {
+    this.collider = this.scene.physics.add.collider(player, this.group, (playerObj, platformObj) => {
+      if (this.resolved) return;
+      const playerBody = (playerObj as Phaser.Physics.Arcade.Sprite).body as Phaser.Physics.Arcade.Body;
+      if (!playerBody.touching.down) return;
+
+      const platform = platformObj as Phaser.Physics.Arcade.Sprite;
+      const value = platform.getData("value") as number;
+
+      if (value === this.question.answer) {
+        this.resolved = true;
+        this.callbacks.onCorrect(this.question);
+      } else {
+        this.crumble(platform);
+        this.callbacks.onIncorrect(this.question, value);
+      }
+    });
+  }
+
+  /** Removes a wrong platform so the player drops through and can retry. */
+  private crumble(platform: Phaser.Physics.Arcade.Sprite): void {
+    const label = platform.getData("label") as Phaser.GameObjects.Text | undefined;
+    this.scene.tweens.add({
+      targets: [platform, label].filter(Boolean),
+      alpha: 0,
+      duration: 250,
+      onComplete: () => {
+        label?.destroy();
+        platform.destroy();
+      },
+    });
+  }
+
+  destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    if (this.scene?.scene) this.collider?.destroy();
+    this.collider = undefined;
+    this.group.children.each((child) => {
+      const label = child.getData("label") as Phaser.GameObjects.Text | undefined;
+      label?.destroy();
+      return true;
+    });
+    this.group.destroy(true);
+    this.equationText.destroy();
+  }
+}
+</file>
+
+<file path="src/game/scenes/BootScene.ts">
+import Phaser from "phaser";
+import { AudioManager } from "../../audio/AudioManager.ts";
+
+/**
+ * Minimal first scene: configures renderer-level settings, instantiates the
+ * shared AudioManager onto the game registry so every scene can reach it,
+ * and immediately hands off to the Preload scene. Kept separate from Preload
+ * so we can later add things like save-data migration checks before assets load.
+ */
+export class BootScene extends Phaser.Scene {
+  constructor() {
+    super("Boot");
+  }
+
+  create(): void {
+    if (!this.game.registry.has("audio")) {
+      this.game.registry.set("audio", new AudioManager());
+    }
+    this.scene.start("Preload");
+  }
+}
+</file>
+
+<file path="src/game/scenes/EndlessScene.ts">
+import Phaser from "phaser";
+import { Player } from "../entities/Player.ts";
+import { Monster } from "../entities/Monster.ts";
+import { InputManager } from "../systems/InputManager.ts";
+import { FpsMonitor } from "../systems/FpsMonitor.ts";
+import { TouchControls, isTouchDevice } from "../../ui/TouchControls.ts";
+import { generateAdditionQuestion } from "../../math/generator/additionGenerator.ts";
+import { SKY_COLOR, TEAL_ACCENT } from "../art/pixelArt.ts";
+import type { AudioManager } from "../../audio/AudioManager.ts";
+import { shake, flash, popText, burstParticles } from "../systems/Feedback.ts";
+
+const TILE = 64;
+const GROUND_Y = 448;
+const VIEW_H = 540;
+const START_LIVES = 3;
+const RECYCLE_BEHIND = 900;
+
+interface Segment {
+  startX: number;
+  endX: number;
+  tiles: Phaser.Physics.Arcade.Sprite[];
+}
+
+/**
+ * Endless runner-ish platformer: terrain, pits, coins and math-carrying
+ * monsters are generated procedurally as the player advances. The player has
+ * 3 lives; a wrong answer or a side-hit from a monster (or falling in a pit)
+ * costs a life and respawns at the last safe ground. Score accumulates from
+ * defeated monsters and collected coins. Difficulty (maxTotal, monster
+ * frequency) scales with score.
+ */
+export class EndlessScene extends Phaser.Scene {
+  private player!: Player;
+  private inputManager!: InputManager;
+  private ground!: Phaser.Physics.Arcade.StaticGroup;
+  private monsters: Monster[] = [];
+  private coins!: Phaser.Physics.Arcade.StaticGroup;
+  private luckyBoxes!: Phaser.Physics.Arcade.StaticGroup;
+  private segments: Segment[] = [];
+  private frontierX = 0;
+  private worldEndX = 0;
+  private lives = START_LIVES;
+  private score = 0;
+  private monstersDefeated = 0;
+  private lastSafeX = 80;
+  private lastSafeY = GROUND_Y - 48;
+  private invulnerableUntil = 0;
+  private heartIcons: Phaser.GameObjects.Image[] = [];
+  private scoreText!: Phaser.GameObjects.Text;
+  private questionText?: Phaser.GameObjects.Text;
+  private hint?: Phaser.GameObjects.Text;
+  private rng: () => number;
+  private clouds: Phaser.GameObjects.Image[] = [];
+  private rainClouds: { image: Phaser.GameObjects.Image; drops: Phaser.GameObjects.Image[] }[] = [];
+  private nextCloudSpawnX = 0;
+  private audio?: AudioManager;
+
+  constructor() {
+    super("Endless");
+    this.rng = Math.random;
+  }
+
+  create(): void {
+    this.lives = START_LIVES;
+    this.score = 0;
+    this.monstersDefeated = 0;
+    this.frontierX = 0;
+    this.worldEndX = 0;
+    this.lastSafeX = 80;
+    this.lastSafeY = GROUND_Y - 48;
+    this.invulnerableUntil = 0;
+    this.monsters = [];
+    this.segments = [];
+    this.clouds = [];
+    this.rainClouds = [];
+    this.nextCloudSpawnX = 0;
+    this.audio = this.game.registry.get("audio") as AudioManager | undefined;
+
+    this.cameras.main.setBackgroundColor(SKY_COLOR);
+    // No bottom world bound: the player must be able to fall past the
+    // visible area into a pit so the death check can trigger.
+    this.physics.world.setBounds(0, 0, 4096, VIEW_H, true, true, true, false);
+    this.cameras.main.setBounds(0, 0, 4096, VIEW_H);
+
+    this.ground = this.physics.add.staticGroup();
+    this.coins = this.physics.add.staticGroup();
+    this.luckyBoxes = this.physics.add.staticGroup();
+
+    this.buildBackdrop();
+    this.buildPlayer();
+    this.buildHud();
+
+    // Pre-fill terrain AFTER the player exists, since spawning a monster
+    // registers physics collisions against the player.
+    while (this.frontierX < 1600) this.generateSegment();
+
+    this.inputManager = new InputManager(this);
+    if (isTouchDevice()) new TouchControls(this, this.inputManager);
+    if (import.meta.env.DEV) new FpsMonitor(this);
+
+    this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
+  }
+
+  private buildBackdrop(): void {
+    const wedge = this.add.triangle(0, 0, 240, 40, 90, GROUND_Y, 620, GROUND_Y, 0xffffff, 0.55);
+    wedge.setFillStyle(Phaser.Display.Color.HexStringToColor(TEAL_ACCENT).color, 0.55);
+    wedge.setScrollFactor(0.5).setDepth(-30);
+    // Red clay wall below the ground line, spanning the visible area.
+    this.add.rectangle(2048, GROUND_Y + 96, 4096, 128, 0xd9483c).setDepth(-40).setScrollFactor(0.25);
+
+    // Pre-spawn drifting clouds and a few rain clouds across the sky.
+    for (let i = 0; i < 6; i++) {
+      this.spawnDriftCloud(200 + i * 350 + this.rng() * 100, 60 + this.rng() * 80);
+    }
+    for (let i = 0; i < 3; i++) {
+      this.spawnRainCloud(400 + i * 500 + this.rng() * 150, 40 + this.rng() * 50);
+    }
+    this.nextCloudSpawnX = 2400;
+  }
+
+  /** A slow drifting white cloud. */
+  private spawnDriftCloud(x: number, y: number): void {
+    // scrollFactor 1 = clouds stay fixed in world space and only drift via
+    // their tween, so they never appear to slide backwards when the player
+    // moves right.
+    const cloud = this.add.image(x, y, "cloud").setDepth(-20).setScrollFactor(1);
+    // Gentle horizontal drift via tween.
+    const speed = 12000 + this.rng() * 8000;
+    this.tweens.add({
+      targets: cloud,
+      x: cloud.x + 300,
+      duration: speed,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+    });
+    this.clouds.push(cloud);
+  }
+
+  /** A darker rain cloud that continuously emits rain drops below it. */
+  private spawnRainCloud(x: number, y: number): void {
+    const image = this.add.image(x, y, "rainCloud").setDepth(-15).setScrollFactor(1);
+    // Slow drift like the normal clouds.
+    const speed = 14000 + this.rng() * 6000;
+    this.tweens.add({
+      targets: image,
+      x: image.x + 200,
+      duration: speed,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+    });
+
+    const entry = { image, drops: [] as Phaser.GameObjects.Image[] };
+    this.rainClouds.push(entry);
+
+    // Emit rain drops on a timer for as long as the cloud exists.
+    this.time.addEvent({
+      delay: 180,
+      loop: true,
+      callback: () => this.emitRainDrop(entry),
+    });
+  }
+
+  /** Spawns a single rain drop below a rain cloud that falls and fades. */
+  private emitRainDrop(entry: { image: Phaser.GameObjects.Image; drops: Phaser.GameObjects.Image[] }): void {
+    if (!entry.image.active) return;
+    const drop = this.add
+      .image(entry.image.x - 20 + this.rng() * 40, entry.image.y + 16, "rainDrop")
+      .setDepth(-14)
+      .setScrollFactor(1)
+      .setAlpha(0.7);
+    entry.drops.push(drop);
+    this.tweens.add({
+      targets: drop,
+      y: drop.y + 280,
+      alpha: 0,
+      duration: 1400,
+      ease: "cubic.in",
+      onComplete: () => {
+        drop.destroy();
+        entry.drops = entry.drops.filter((d) => d !== drop);
+      },
+    });
+  }
+
+  private buildPlayer(): void {
+    this.player = new Player(this, 80, GROUND_Y - 48, "player");
+    this.physics.add.collider(this.player, this.ground);
+    this.physics.add.overlap(this.player, this.coins, (_p, coinObj) => {
+      const coin = coinObj as Phaser.Physics.Arcade.Sprite;
+      coin.destroy();
+      this.addScore(1);
+      this.audio?.playCoin();
+      popText(this, coin.x, coin.y - 10, "+1", "#f2c76a");
+    });
+    this.physics.add.overlap(this.player, this.luckyBoxes, (_p, boxObj) => {
+      this.openLuckyBox(boxObj as Phaser.Physics.Arcade.Sprite);
+    });
+  }
+
+  private buildHud(): void {
+    this.heartIcons = [];
+    for (let i = 0; i < START_LIVES; i++) {
+      const heart = this.add
+        .image(28 + i * 26, 28, "heart")
+        .setScrollFactor(0)
+        .setDepth(100)
+        .setScale(1.4);
+      this.heartIcons.push(heart);
+    }
+    this.scoreText = this.add
+      .text(this.scale.width - 16, 20, "0", {
+        fontFamily: "sans-serif",
+        fontSize: "26px",
+        fontStyle: "bold",
+        color: "#ffffff",
+        backgroundColor: "#00000060",
+        padding: { x: 10, y: 4 },
+      })
+      .setOrigin(1, 0)
+      .setScrollFactor(0)
+      .setDepth(100);
+
+    // Mute toggle (top-left, below hearts).
+    const muteBtn = this.add
+      .text(28, 52, this.audio?.isMuted() ? "Mute" : "Sound", {
+        fontFamily: "sans-serif",
+        fontSize: "14px",
+        color: "#ffffff",
+        backgroundColor: "#00000060",
+        padding: { x: 6, y: 2 },
+      })
+      .setScrollFactor(0)
+      .setDepth(100)
+      .setInteractive({ useHandCursor: true });
+    muteBtn.on("pointerdown", () => {
+      const muted = this.audio?.toggleMute() ?? false;
+      muteBtn.setText(muted ? "Mute" : "Sound");
+    });
+  }
+
+  /** Difficulty curve: maxTotal grows with score, capped at 60. */
+  private currentMaxTotal(): number {
+    return Math.min(60, 10 + Math.floor(this.score / 40) * 5);
+  }
+
+  /** Probability (0..1) that a given segment spawns a monster. */
+  private monsterChance(): number {
+    return Math.min(0.75, 0.30 + this.score / 350);
+  }
+
+  private generateSegment(): void {
+    const maxTotal = this.currentMaxTotal();
+    const roll = this.rng();
+
+    // Segment types: solid ground (always first), ground+pits, platforms,
+    // monster arena. Keep the very first segment safe.
+    let kind: "solid" | "pit" | "platforms" | "monster";
+    if (this.frontierX < 640) {
+      kind = "solid";
+    } else if (roll < 0.25) {
+      kind = "solid";
+    } else if (roll < 0.55) {
+      kind = "pit";
+    } else if (roll < 0.78) {
+      kind = "platforms";
+    } else {
+      kind = "monster";
+    }
+
+    const segLen = kind === "solid" ? 4 + Math.floor(this.rng() * 3) : 4 + Math.floor(this.rng() * 3);
+    const segStart = this.frontierX;
+    const segEnd = segStart + segLen * TILE;
+
+    const tiles: Phaser.Physics.Arcade.Sprite[] = [];
+
+    if (kind === "pit") {
+      // Solid run then a 1-2 tile gap.
+      const solid = segLen - (1 + Math.floor(this.rng() * 2));
+      for (let i = 0; i < solid; i++) {
+        const tx = segStart + i * TILE + TILE / 2;
+        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(t);
+      }
+      // gap occupies the remaining tiles; nothing created there.
+    } else if (kind === "platforms") {
+      // Solid ground underneath, plus floating platforms with coins above.
+      for (let i = 0; i < segLen; i++) {
+        const tx = segStart + i * TILE + TILE / 2;
+        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(t);
+      }
+      const platY = GROUND_Y - 120 - Math.floor(this.rng() * 60);
+      const platTiles = 2 + Math.floor(this.rng() * 2);
+      const platX = segStart + TILE + Math.floor(this.rng() * (segLen - platTiles - 1)) * TILE;
+      for (let i = 0; i < platTiles; i++) {
+        this.ground.create(platX + i * TILE, platY, "platformTile");
+      }
+      for (let i = 0; i < platTiles; i++) {
+        this.coins.create(platX + i * TILE + TILE / 2, platY - 30, "coin");
+      }
+    } else if (kind === "monster") {
+      // Solid ground with a monster carrying a math question.
+      for (let i = 0; i < segLen; i++) {
+        const tx = segStart + i * TILE + TILE / 2;
+        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(t);
+      }
+      this.spawnMonster(segStart + segLen * TILE * 0.5, maxTotal);
+    } else {
+      // solid
+      for (let i = 0; i < segLen; i++) {
+        const tx = segStart + i * TILE + TILE / 2;
+        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(t);
+      }
+      // Occasionally scatter coins on solid ground.
+      if (this.rng() < 0.4) {
+        const cx = segStart + TILE + Math.floor(this.rng() * (segLen - 1)) * TILE + TILE / 2;
+        this.coins.create(cx, GROUND_Y - 30, "coin");
+      }
+    }
+
+    this.segments.push({ startX: segStart, endX: segEnd, tiles });
+    this.frontierX = segEnd;
+
+    // Occasionally spawn a monster on non-monster segments too, scaling
+    // with difficulty, to keep pressure on.
+    if (kind !== "monster" && kind !== "pit" && this.rng() < this.monsterChance() * 0.5) {
+      this.spawnMonster(segStart + segLen * TILE * 0.5, maxTotal);
+    }
+
+    // Lucky boxes: spawn on solid and platform segments, floating just
+    // above ground level so the player can grab them while walking or with
+    // a small jump. ~22% chance per non-pit segment.
+    if (kind !== "pit" && this.rng() < 0.22) {
+      const bx = segStart + TILE + Math.floor(this.rng() * (segLen - 1)) * TILE + TILE / 2;
+      const by = GROUND_Y - 48;
+      this.luckyBoxes.create(bx, by, "luckyBox");
+    }
+
+    // Extend world bounds if we're approaching the edge.
+    if (this.frontierX > this.worldEndX - 800) {
+      this.worldEndX += 2048;
+      this.physics.world.setBounds(0, 0, this.worldEndX, VIEW_H, true, true, true, false);
+      this.cameras.main.setBounds(0, 0, this.worldEndX, VIEW_H);
+    }
+  }
+
+  private spawnMonster(x: number, maxTotal: number): void {
+    const question = generateAdditionQuestion({ maxTotal });
+    const monster = new Monster(this, x, GROUND_Y, question, 90, {
+      onDefeated: (m) => {
+        this.monstersDefeated++;
+        this.addScore(10);
+        this.audio?.playCorrect();
+        shake(this, 0.006, 160);
+        burstParticles(this, m.x, m.y - m.height / 2, "particle", 16, 220, 0xf2c76a);
+        popText(this, m.x, m.y - m.height - 10, "+10", "#4ade80");
+        this.monsters = this.monsters.filter((mm) => mm !== m);
+        this.questionText?.destroy();
+        this.questionText = undefined;
+      },
+      onHit: () => {
+        this.loseLife();
+      },
+      onWrongAnswer: () => {
+        this.showHint("Wrong answer!", "#f87171");
+        this.audio?.playWrong();
+        shake(this, 0.01, 180);
+        this.loseLife();
+      },
+    });
+    monster.registerCollisions(this.player, this.ground);
+    this.monsters.push(monster);
+
+    // Show the equation near the top of the screen while a monster is active.
+    this.questionText?.destroy();
+    this.questionText = this.add
+      .text(this.scale.width / 2, 60, `${question.operandA} + ${question.operandB} = ?`, {
+        fontFamily: "sans-serif",
+        fontSize: "30px",
+        fontStyle: "bold",
+        color: "#ffffff",
+        backgroundColor: "#00000080",
+        padding: { x: 14, y: 6 },
+      })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(100);
+  }
+
+  private addScore(amount: number): void {
+    this.score += amount;
+    this.scoreText.setText(String(this.score));
+  }
+
+  /**
+   * Opens a lucky box and grants a random reward: extra life (rare), a
+   * bundle of points, or a few coins. The box is consumed on open.
+   */
+  private openLuckyBox(box: Phaser.Physics.Arcade.Sprite): void {
+    if (!box.active) return;
+    box.destroy();
+    this.audio?.playLucky();
+    flash(this, "#facc15", 120);
+    shake(this, 0.004, 120);
+    burstParticles(this, box.x, box.y, "particle", 14, 200, 0x7c3aed);
+
+    // Bounce animation + pop effect.
+    const pop = this.add.image(box.x, box.y, "luckyBox").setDepth(50);
+    this.tweens.add({
+      targets: pop,
+      scaleX: 2,
+      scaleY: 2,
+      alpha: 0,
+      duration: 400,
+      onComplete: () => pop.destroy(),
+    });
+
+    // Weighted random reward: 15% extra life, 50% points, 35% coins.
+    const roll = this.rng();
+    if (roll < 0.15 && this.lives < 5) {
+      this.lives++;
+      this.refreshHearts();
+      popText(this, box.x, box.y - 20, "Lucky! +1 Life", "#f472b6");
+    } else if (roll < 0.65) {
+      const pts = 5 + Math.floor(this.rng() * 16);
+      this.addScore(pts);
+      popText(this, box.x, box.y - 20, `Lucky! +${pts}`, "#facc15");
+    } else {
+      const coinCount = 1 + Math.floor(this.rng() * 3);
+      this.addScore(coinCount);
+      popText(this, box.x, box.y - 20, `Lucky! +${coinCount} coins`, "#facc15");
+    }
+  }
+
+  private loseLife(): void {
+    if (this.time.now < this.invulnerableUntil) return;
+    this.lives--;
+    this.invulnerableUntil = this.time.now + 900;
+    this.refreshHearts();
+    this.audio?.playDamage();
+    shake(this, 0.012, 220);
+    flash(this, "#ff0000", 100);
+    // Flash the player.
+    this.player.setTint(0xff0000);
+    this.time.delayedCall(200, () => this.player.clearTint());
+    // Knockback + respawn at last safe spot.
+    this.player.respawnAt(this.lastSafeX, this.lastSafeY);
+    this.player.setVelocity(-150, -300);
+    if (this.lives <= 0) this.gameOver();
+  }
+
+  private refreshHearts(): void {
+    for (let i = 0; i < this.heartIcons.length; i++) {
+      this.heartIcons[i].setVisible(i < this.lives);
+    }
+  }
+
+  private gameOver(): void {
+    this.scene.start("GameOver", {
+      score: this.score,
+      monstersDefeated: this.monstersDefeated,
+    });
+  }
+
+  private showHint(message: string, color: string): void {
+    this.hint?.destroy();
+    this.hint = this.add
+      .text(this.scale.width / 2, 110, message, {
+        fontFamily: "sans-serif",
+        fontSize: "22px",
+        color,
+        backgroundColor: "#00000090",
+        padding: { x: 10, y: 4 },
+      })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(101);
+    this.time.delayedCall(1100, () => this.hint?.destroy());
+  }
+
+  /** Destroy ground tiles and monsters far behind the player to free memory. */
+  private recycleBehind(): void {
+    const cutoff = this.player.x - RECYCLE_BEHIND;
+    if (cutoff <= 0) return;
+    const remaining: Segment[] = [];
+    for (const seg of this.segments) {
+      if (seg.endX < cutoff) {
+        for (const t of seg.tiles) t.destroy();
+      } else {
+        remaining.push(seg);
+      }
+    }
+    this.segments = remaining;
+
+    // Remove monsters that have fallen off the left edge.
+    this.monsters = this.monsters.filter((m) => {
+      if (m.x < cutoff - 200 || !m.active) {
+        m.destroy();
+        return false;
+      }
+      return true;
+    });
+
+    // Recycle lucky boxes and coins behind the player.
+    this.luckyBoxes.children.each((child) => {
+      const b = child as Phaser.Physics.Arcade.Sprite;
+      if (b.x < cutoff) b.destroy();
+      return true;
+    });
+    this.coins.children.each((child) => {
+      const c = child as Phaser.Physics.Arcade.Sprite;
+      if (c.x < cutoff) c.destroy();
+      return true;
+    });
+  }
+
+  update(time: number, delta: number): void {
+    if (!this.player || !this.inputManager) return;
+    const input = this.inputManager.getState();
+    this.player.update(input, delta);
+
+    // Dash trail particle puff.
+    if (this.player.dashedThisFrame) {
+      burstParticles(this, this.player.x, this.player.y, "particle", 8, 140, 0x4bbccd);
+    }
+
+    // Track last safe ground position (when standing on ground, not on a
+    // monster's answer platform).
+    const onGround = this.player.body.blocked.down || this.player.body.touching.down;
+    if (onGround && this.player.y > GROUND_Y - 120 && this.player.y < GROUND_Y - 20) {
+      this.lastSafeX = this.player.x;
+      this.lastSafeY = this.player.y;
+    }
+
+    // Generate more terrain as the player approaches the frontier.
+    while (this.frontierX < this.player.x + 1400) this.generateSegment();
+
+    // Spawn new clouds ahead of the player as they advance.
+    this.maybeSpawnClouds();
+
+    // Recycle behind.
+    this.recycleBehind();
+
+    // Update monsters.
+    for (const m of this.monsters) m.update(time, delta);
+
+    // Fell into a pit.
+    if (this.player.y > VIEW_H + 100) {
+      this.loseLife();
+    }
+  }
+
+  /** Spawns drift/rain clouds ahead of the player and cleans up old ones. */
+  private maybeSpawnClouds(): void {
+    const camRight = this.cameras.main.scrollX + this.scale.width;
+    while (this.nextCloudSpawnX < camRight + 400) {
+      // ~70% drift cloud, ~30% rain cloud.
+      if (this.rng() < 0.7) {
+        this.spawnDriftCloud(this.nextCloudSpawnX, 50 + this.rng() * 90);
+      } else {
+        this.spawnRainCloud(this.nextCloudSpawnX, 30 + this.rng() * 60);
+      }
+      this.nextCloudSpawnX += 250 + this.rng() * 300;
+    }
+    // Clean up clouds far behind the camera.
+    const camLeft = this.cameras.main.scrollX - 600;
+    this.clouds = this.clouds.filter((c) => {
+      if (c.x < camLeft || !c.active) {
+        c.destroy();
+        return false;
+      }
+      return true;
+    });
+    this.rainClouds = this.rainClouds.filter((rc) => {
+      if (rc.image.x < camLeft || !rc.image.active) {
+        rc.image.destroy();
+        for (const d of rc.drops) d.destroy();
+        return false;
+      }
+      return true;
+    });
+  }
+}
+</file>
+
+<file path="src/game/scenes/GameOverScene.ts">
+import Phaser from "phaser";
+import { SKY_COLOR } from "../art/pixelArt.ts";
+
+export interface GameOverData {
+  score: number;
+  monstersDefeated: number;
+}
+
+export class GameOverScene extends Phaser.Scene {
+  constructor() {
+    super("GameOver");
+  }
+
+  create(data: GameOverData): void {
+    const { width, height } = this.scale;
+    this.cameras.main.setBackgroundColor(SKY_COLOR);
+
+    this.add
+      .text(width / 2, height * 0.28, "Game Over", {
+        fontFamily: "sans-serif",
+        fontSize: "48px",
+        fontStyle: "bold",
+        color: "#2b2a22",
+      })
+      .setOrigin(0.5);
+
+    this.add
+      .text(width / 2, height * 0.45, `Score: ${data.score}`, {
+        fontFamily: "sans-serif",
+        fontSize: "30px",
+        color: "#2b2a22",
+      })
+      .setOrigin(0.5);
+
+    this.add
+      .text(width / 2, height * 0.53, `Monsters defeated: ${data.monstersDefeated}`, {
+        fontFamily: "sans-serif",
+        fontSize: "20px",
+        color: "#3f4632",
+      })
+      .setOrigin(0.5);
+
+    const retryButton = this.add
+      .text(width / 2 - 90, height * 0.7, "Retry", {
+        fontFamily: "sans-serif",
+        fontSize: "26px",
+        fontStyle: "bold",
+        color: "#f5efe2",
+        backgroundColor: "#d9483c",
+        padding: { x: 24, y: 12 },
+      })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+
+    retryButton.on("pointerdown", () => this.scene.start("Endless"));
+    retryButton.on("pointerover", () => retryButton.setBackgroundColor("#b83a30"));
+    retryButton.on("pointerout", () => retryButton.setBackgroundColor("#d9483c"));
+
+    const menuButton = this.add
+      .text(width / 2 + 90, height * 0.7, "Menu", {
+        fontFamily: "sans-serif",
+        fontSize: "26px",
+        fontStyle: "bold",
+        color: "#2b2a22",
+        backgroundColor: "#9aa85c",
+        padding: { x: 24, y: 12 },
+      })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+
+    menuButton.on("pointerdown", () => this.scene.start("MainMenu"));
+    menuButton.on("pointerover", () => menuButton.setBackgroundColor("#7d8a55"));
+    menuButton.on("pointerout", () => menuButton.setBackgroundColor("#9aa85c"));
+  }
+}
+</file>
+
+<file path="src/game/scenes/LevelScene.ts">
+import Phaser from "phaser";
+import { Player } from "../entities/Player.ts";
+import { InputManager } from "../systems/InputManager.ts";
+import { FpsMonitor } from "../systems/FpsMonitor.ts";
+import { AnswerPlatforms } from "../mechanics/AnswerPlatforms.ts";
+import { TouchControls, isTouchDevice } from "../../ui/TouchControls.ts";
+import { generateAdditionQuestion } from "../../math/generator/additionGenerator.ts";
+import additionLevel01 from "../../data/levels/addition-01.json";
+import type { LevelData } from "../levels/LevelData.ts";
+import { SKY_COLOR, TEAL_ACCENT } from "../art/pixelArt.ts";
+import type { AudioManager } from "../../audio/AudioManager.ts";
+import { shake, flash, popText, burstParticles } from "../systems/Feedback.ts";
+
+const LEVELS: Record<string, LevelData> = {
+  "addition-01": additionLevel01 as LevelData,
+};
+
+interface LevelSceneData {
+  levelId: string;
+}
+
+export class LevelScene extends Phaser.Scene {
+  private player!: Player;
+  private inputManager!: InputManager;
+  private ground!: Phaser.Physics.Arcade.StaticGroup;
+  private answerPlatforms?: AnswerPlatforms;
+  private levelData!: LevelData;
+  private correctAnswers = 0;
+  private totalQuestions = 0;
+  private challengeSolved = false;
+  private spawnPoint = { x: 80, y: 384 };
+  private hintText?: Phaser.GameObjects.Text;
+  private audio?: AudioManager;
+
+  constructor() {
+    super("Level");
+  }
+
+  create(data: LevelSceneData): void {
+    this.levelData = LEVELS[data.levelId] ?? LEVELS["addition-01"];
+    this.correctAnswers = 0;
+    this.totalQuestions = 0;
+    this.challengeSolved = false;
+    this.audio = this.game.registry.get("audio") as AudioManager | undefined;
+
+    this.cameras.main.setBackgroundColor(SKY_COLOR);
+    this.physics.world.setBounds(0, 0, this.levelData.levelWidth, this.levelData.levelHeight);
+    this.cameras.main.setBounds(0, 0, this.levelData.levelWidth, this.levelData.levelHeight);
+
+    this.buildBackdrop();
+    this.buildTerrain();
+    this.buildPlayer();
+    this.buildFinish();
+    this.spawnAnswerChallenge();
+
+    this.inputManager = new InputManager(this);
+
+    if (isTouchDevice()) {
+      new TouchControls(this, this.inputManager);
+    }
+
+    if (import.meta.env.DEV) {
+      new FpsMonitor(this);
+    }
+
+    this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
+  }
+
+  /**
+   * Purely decorative parallax scenery: teal spotlight wedge, drifting clouds,
+   * a pipe and a row of brick blocks, echoing the game's art direction.
+   */
+  private buildBackdrop(): void {
+    const { levelWidth, groundY } = this.levelData;
+
+    // Teal light wedge behind the starting area.
+    const wedge = this.add.triangle(0, 0, 240, 40, 90, groundY, 620, groundY, 0xffffff, 0.55);
+    wedge.setFillStyle(Phaser.Display.Color.HexStringToColor(TEAL_ACCENT).color, 0.55);
+    wedge.setScrollFactor(0.5).setDepth(-30);
+
+    const cloudSpots = [
+      { x: 180, y: 90, scroll: 0.3 },
+      { x: 620, y: 140, scroll: 0.35 },
+      { x: 1080, y: 80, scroll: 0.3 },
+      { x: 1480, y: 150, scroll: 0.35 },
+    ];
+    for (const spot of cloudSpots) {
+      this.add.image(spot.x, spot.y, "cloud").setScrollFactor(spot.scroll).setDepth(-20);
+    }
+
+    // Pipe resting on the ground near the start.
+    this.add.image(200, groundY - 48, "pipe").setDepth(-10);
+
+    // Brick run with a question block in the middle, floating above the pipe.
+    const brickY = 150;
+    for (let i = 0; i < 7; i++) {
+      const key = i === 3 ? "questionBlock" : "brickBlock";
+      this.add.image(420 + i * 32, brickY, key).setDepth(-10);
+    }
+
+    // Red clay wall filling the space below the ground line.
+    this.add
+      .rectangle(levelWidth / 2, groundY + 96, levelWidth, 128, 0xd9483c)
+      .setDepth(-40);
+  }
+
+  private buildTerrain(): void {
+    this.ground = this.physics.add.staticGroup();
+    const { levelWidth, groundY, groundGap } = this.levelData;
+    const tileWidth = 64;
+    for (let x = 0; x < levelWidth; x += tileWidth) {
+      if (x >= groundGap.startX && x < groundGap.endX) continue;
+      this.ground.create(x + tileWidth / 2, groundY + 32, "groundTile");
+    }
+
+    for (const platform of this.levelData.platforms) {
+      for (let i = 0; i < platform.tiles; i++) {
+        this.ground.create(platform.x + i * 64, platform.y, "platformTile");
+      }
+    }
+  }
+
+  private buildPlayer(): void {
+    this.player = new Player(this, this.spawnPoint.x, this.spawnPoint.y, "player");
+    this.physics.add.collider(this.player, this.ground);
+  }
+
+  private buildFinish(): void {
+    const flag = this.physics.add.staticSprite(this.levelData.finish.x, this.levelData.finish.y, "finishFlag");
+    this.physics.add.overlap(this.player, flag, () => this.completeLevel());
+  }
+
+  private spawnAnswerChallenge(): void {
+    const question = generateAdditionQuestion({ maxTotal: this.levelData.maxTotal });
+    const { x, y } = this.levelData.gapAnswerChallenge;
+
+    this.answerPlatforms = new AnswerPlatforms(this, question, y, x, 140, {
+      onCorrect: () => {
+        this.correctAnswers++;
+        this.totalQuestions++;
+        this.challengeSolved = true;
+        this.audio?.playCorrect();
+        flash(this, "#4ade80", 140);
+        shake(this, 0.005, 150);
+        burstParticles(this, x, y, "particle", 16, 220, 0x4ade80);
+        popText(this, x, y - 30, "Correct!", "#4ade80");
+        this.buildBridge();
+      },
+      onIncorrect: (_q, chosen) => {
+        this.totalQuestions++;
+        this.audio?.playWrong();
+        shake(this, 0.01, 180);
+        this.showHint(`Not quite: ${chosen}. Try again!`, "#f87171");
+        // Give the learner a fresh attempt with a new question rather than
+        // leaving them with fewer (and therefore easier) options.
+        this.time.delayedCall(1400, () => {
+          if (this.challengeSolved) return;
+          this.answerPlatforms?.destroy();
+          this.spawnAnswerChallenge();
+        });
+      },
+    });
+    this.answerPlatforms.registerCollision(this.player);
+  }
+
+  /**
+   * A correct answer bridges the pit so the player can reach the finish.
+   * The path forward only opens once the math challenge is solved.
+   */
+  private buildBridge(): void {
+    const { groundGap, groundY } = this.levelData;
+    for (let x = groundGap.startX; x < groundGap.endX; x += 64) {
+      const tile = this.ground.create(x + 32, groundY + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+      tile.setAlpha(0);
+      this.tweens.add({ targets: tile, alpha: 1, duration: 300 });
+    }
+  }
+
+  private showHint(message: string, color: string): void {
+    this.hintText?.destroy();
+    this.hintText = this.add
+      .text(this.levelData.gapAnswerChallenge.x, this.levelData.gapAnswerChallenge.y - 140, message, {
+        fontFamily: "sans-serif",
+        fontSize: "22px",
+        color,
+        backgroundColor: "#00000090",
+        padding: { x: 8, y: 4 },
+      })
+      .setOrigin(0.5);
+    this.time.delayedCall(1200, () => this.hintText?.destroy());
+  }
+
+  private completeLevel(): void {
+    if (!this.scene.isActive()) return;
+    const total = Math.max(this.totalQuestions, 1);
+    const accuracy = (this.correctAnswers / total) * 100;
+    this.scene.start("Results", {
+      levelId: this.levelData.levelId,
+      accuracy,
+      correct: this.correctAnswers,
+      total,
+    });
+  }
+
+  update(_time: number, delta: number): void {
+    if (!this.player || !this.inputManager) return;
+    const input = this.inputManager.getState();
+    this.player.update(input, delta);
+
+    if (this.player.y > this.levelData.levelHeight + 100) {
+      this.player.respawnAt(this.spawnPoint.x, this.spawnPoint.y);
+    }
+  }
+}
+</file>
+
+<file path="src/game/scenes/MainMenuScene.ts">
+import Phaser from "phaser";
+import { SKY_COLOR, TEAL_ACCENT } from "../art/pixelArt.ts";
+import type { AudioManager } from "../../audio/AudioManager.ts";
+
+export class MainMenuScene extends Phaser.Scene {
+  constructor() {
+    super("MainMenu");
+  }
+
+  create(): void {
+    const { width, height } = this.scale;
+    this.cameras.main.setBackgroundColor(SKY_COLOR);
+
+    // Unlock audio on the first user gesture (browser autoplay policy).
+    const audio = this.game.registry.get("audio") as AudioManager | undefined;
+    const unlock = () => {
+      audio?.resume();
+      audio?.startMusic();
+    };
+    this.input.once("pointerdown", unlock);
+    this.input.keyboard?.once("keydown", unlock);
+
+    // Teal wedge + clouds, mirroring the in-game backdrop.
+    const wedge = this.add.triangle(0, 0, width / 2, 30, width / 2 - 260, height, width / 2 + 260, height);
+    wedge.setFillStyle(Phaser.Display.Color.HexStringToColor(TEAL_ACCENT).color, 0.5);
+    this.add.image(width * 0.18, height * 0.2, "cloud");
+    this.add.image(width * 0.84, height * 0.28, "cloud");
+
+    // Ground strip with the hero standing on it.
+    const groundTop = height - 64;
+    for (let x = 0; x < width + 64; x += 64) {
+      this.add.image(x, groundTop + 32, "groundTile");
+    }
+    this.add.image(width / 2, groundTop - 24, "player").setScale(1.5);
+
+    this.add
+      .text(width / 2, height * 0.26, "Math Quest", {
+        fontFamily: "sans-serif",
+        fontSize: "52px",
+        fontStyle: "bold",
+        color: "#2b2a22",
+      })
+      .setOrigin(0.5);
+
+    const playButton = this.add
+      .text(width / 2, height * 0.44, "Play", {
+        fontFamily: "sans-serif",
+        fontSize: "32px",
+        fontStyle: "bold",
+        color: "#f5efe2",
+        backgroundColor: "#d9483c",
+        padding: { x: 28, y: 12 },
+      })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+
+    playButton.on("pointerdown", () => {
+      this.scene.start("Endless");
+    });
+
+    playButton.on("pointerover", () => playButton.setBackgroundColor("#b83a30"));
+    playButton.on("pointerout", () => playButton.setBackgroundColor("#d9483c"));
+
+    const levelButton = this.add
+      .text(width / 2, height * 0.56, "Level 1", {
+        fontFamily: "sans-serif",
+        fontSize: "20px",
+        color: "#2b2a22",
+        backgroundColor: "#9aa85c",
+        padding: { x: 18, y: 8 },
+      })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+
+    levelButton.on("pointerdown", () => {
+      this.scene.start("Level", { levelId: "addition-01" });
+    });
+    levelButton.on("pointerover", () => levelButton.setBackgroundColor("#7d8a55"));
+    levelButton.on("pointerout", () => levelButton.setBackgroundColor("#9aa85c"));
+
+    // Mute toggle in the top-right corner.
+    const muteButton = this.add
+      .text(width - 20, 20, audio?.isMuted() ? "Sound: OFF" : "Sound: ON", {
+        fontFamily: "sans-serif",
+        fontSize: "16px",
+        color: "#2b2a22",
+        backgroundColor: "#ffffffcc",
+        padding: { x: 10, y: 6 },
+      })
+      .setOrigin(1, 0)
+      .setInteractive({ useHandCursor: true });
+    muteButton.on("pointerdown", () => {
+      const muted = audio?.toggleMute() ?? false;
+      muteButton.setText(muted ? "Sound: OFF" : "Sound: ON");
+    });
+  }
+}
+</file>
+
+<file path="src/game/scenes/PreloadScene.ts">
+import Phaser from "phaser";
+import { generatePixelTextures } from "../art/pixelArt.ts";
+
+/**
+ * Builds all sprite textures from the pixel-art definitions in
+ * `game/art/pixelArt.ts`, and shows a loading bar wired to Phaser's loader
+ * for when streamed assets (audio, fonts) are added.
+ */
+export class PreloadScene extends Phaser.Scene {
+  constructor() {
+    super("Preload");
+  }
+
+  preload(): void {
+    const { width, height } = this.scale;
+    const box = this.add.rectangle(width / 2, height / 2, 320, 24, 0x222222).setStrokeStyle(2, 0xffffff);
+    const bar = this.add.rectangle(width / 2 - 156, height / 2, 4, 16, 0x4ade80).setOrigin(0, 0.5);
+
+    this.load.on(Phaser.Loader.Events.PROGRESS, (value: number) => {
+      bar.width = 312 * value;
+    });
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+      box.destroy();
+      bar.destroy();
+    });
+  }
+
+  create(): void {
+    generatePixelTextures(this);
+    this.scene.start("MainMenu");
+  }
+}
+</file>
+
+<file path="src/game/scenes/ResultsScene.ts">
+import Phaser from "phaser";
+
+export interface ResultsData {
+  levelId: string;
+  accuracy: number;
+  correct: number;
+  total: number;
+}
+
+export class ResultsScene extends Phaser.Scene {
+  constructor() {
+    super("Results");
+  }
+
+  create(data: ResultsData): void {
+    const { width, height } = this.scale;
+    this.cameras.main.setBackgroundColor("#0f172a");
+
+    const stars = data.accuracy >= 95 ? 3 : data.accuracy >= 80 ? 2 : 1;
+
+    this.add
+      .text(width / 2, height / 3, "Level Complete!", {
+        fontFamily: "sans-serif",
+        fontSize: "36px",
+        color: "#ffffff",
+      })
+      .setOrigin(0.5);
+
+    this.add
+      .text(width / 2, height / 2 - 20, "*".repeat(stars).padEnd(3, "-"), {
+        fontFamily: "sans-serif",
+        fontSize: "40px",
+        color: "#facc15",
+      })
+      .setOrigin(0.5);
+
+    this.add
+      .text(width / 2, height / 2 + 30, `Accuracy: ${data.accuracy.toFixed(0)}% (${data.correct}/${data.total})`, {
+        fontFamily: "sans-serif",
+        fontSize: "20px",
+        color: "#e2e8f0",
+      })
+      .setOrigin(0.5);
+
+    const continueButton = this.add
+      .text(width / 2, height / 2 + 100, "Continue", {
+        fontFamily: "sans-serif",
+        fontSize: "26px",
+        color: "#4ade80",
+        backgroundColor: "#00000060",
+        padding: { x: 20, y: 10 },
+      })
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+
+    continueButton.on("pointerdown", () => this.scene.start("MainMenu"));
+  }
+}
+</file>
+
+<file path="src/game/systems/Feedback.ts">
+import Phaser from "phaser";
+
+/**
+ * Centralised "juice" helpers: camera shake/flash and floating score popups.
+ * Kept tiny and side-effect-only so any scene can call them without wiring.
+ */
+
+/** Shake the main camera. Intensity ~0.01 is a light nudge, ~0.02 is a hit. */
+export function shake(scene: Phaser.Scene, intensity = 0.01, durationMs = 200): void {
+  scene.cameras.main.shake(durationMs, intensity);
+}
+
+/** Full-screen colour flash. */
+export function flash(scene: Phaser.Scene, color = "#ffffff", durationMs = 120): void {
+  const hex = Phaser.Display.Color.HexStringToColor(color).color;
+  scene.cameras.main.flash(durationMs, (hex >> 16) & 0xff, (hex >> 8) & 0xff, hex & 0xff);
+}
+
+/**
+ * A short text that floats upward and fades — used for "+10", "+1 Life", etc.
+ * `x`/`y` are in world space unless `screenSpace` is true (then scrollFactor 0).
+ */
+export function popText(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  message: string,
+  color = "#ffffff",
+  screenSpace = false,
+): void {
+  const text = scene.add
+    .text(x, y, message, {
+      fontFamily: "sans-serif",
+      fontSize: "22px",
+      fontStyle: "bold",
+      color,
+      stroke: "#000000",
+      strokeThickness: 3,
+    })
+    .setOrigin(0.5)
+    .setDepth(150);
+  if (screenSpace) text.setScrollFactor(0);
+  scene.tweens.add({
+    targets: text,
+    y: y - 50,
+    alpha: 0,
+    duration: 800,
+    ease: "cubic.out",
+    onComplete: () => text.destroy(),
+  });
+}
+
+/**
+ * Burst a handful of particles from a texture key. Uses the Phaser 3.60+
+ * particle emitter API (`scene.add.particles(x, y, key, config)`).
+ */
+export function burstParticles(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  textureKey: string,
+  count = 12,
+  speed = 180,
+  color = 0xffffff,
+): void {
+  const emitter = scene.add.particles(x, y, textureKey, {
+    speed: { min: speed * 0.4, max: speed },
+    angle: { min: 0, max: 360 },
+    scale: { start: 0.8, end: 0 },
+    lifespan: 500,
+    quantity: count,
+    emitting: false,
+    tint: color,
+  });
+  emitter.explode(count);
+  scene.time.delayedCall(600, () => emitter.destroy());
+}
+</file>
+
+<file path="src/game/systems/FpsMonitor.ts">
+import Phaser from "phaser";
+
+/**
+ * Displays a live FPS counter in the top-left corner. Intended for
+ * development builds only (guarded by import.meta.env.DEV at call sites).
+ */
+export class FpsMonitor {
+  private readonly text: Phaser.GameObjects.Text;
+
+  constructor(scene: Phaser.Scene) {
+    this.text = scene.add
+      .text(8, 8, "FPS: --", {
+        fontFamily: "monospace",
+        fontSize: "14px",
+        color: "#00ff00",
+        backgroundColor: "#00000080",
+        padding: { x: 4, y: 2 },
+      })
+      .setScrollFactor(0)
+      .setDepth(1000);
+
+    scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      scene.events.off(Phaser.Scenes.Events.UPDATE, this.update, this);
+    });
+  }
+
+  private update(): void {
+    if (!this.text?.scene) return;
+    const fps = this.text.scene.game.loop.actualFps;
+    this.text.setText(`FPS: ${fps.toFixed(0)}`);
+  }
+}
+</file>
+
+<file path="src/game/systems/InputManager.ts">
+import Phaser from "phaser";
+
+export interface InputState {
+  left: boolean;
+  right: boolean;
+  jumpDown: boolean;
+  jumpJustPressed: boolean;
+  dashJustPressed: boolean;
+}
+
+/**
+ * Unifies keyboard and touch input into a single InputState so gameplay
+ * code doesn't need to know which device the player is using.
+ */
+export class InputManager {
+  private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
+  private keyA: Phaser.Input.Keyboard.Key;
+  private keyD: Phaser.Input.Keyboard.Key;
+  private keyShift: Phaser.Input.Keyboard.Key;
+
+  private touchLeft = false;
+  private touchRight = false;
+  private touchJump = false;
+  private touchJumpJustPressed = false;
+  private touchDash = false;
+  private touchDashJustPressed = false;
+  private previousJumpDown = false;
+  private previousDashDown = false;
+
+  constructor(scene: Phaser.Scene) {
+    const keyboard = scene.input.keyboard;
+    if (!keyboard) {
+      throw new Error("Keyboard plugin is not available on this scene.");
+    }
+    this.cursors = keyboard.createCursorKeys();
+    this.keyA = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
+    this.keyD = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
+    this.keyShift = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT);
+  }
+
+  setTouchLeft(pressed: boolean): void {
+    this.touchLeft = pressed;
+  }
+
+  setTouchRight(pressed: boolean): void {
+    this.touchRight = pressed;
+  }
+
+  setTouchJump(pressed: boolean): void {
+    if (pressed && !this.touchJump) {
+      this.touchJumpJustPressed = true;
+    }
+    this.touchJump = pressed;
+  }
+
+  setTouchDash(pressed: boolean): void {
+    if (pressed && !this.touchDash) {
+      this.touchDashJustPressed = true;
+    }
+    this.touchDash = pressed;
+  }
+
+  /** Call once per frame after gameplay has consumed the previous state. */
+  getState(): InputState {
+    const left = this.cursors.left.isDown || this.keyA.isDown || this.touchLeft;
+    const right = this.cursors.right.isDown || this.keyD.isDown || this.touchRight;
+    const jumpDown = this.cursors.up.isDown || this.cursors.space.isDown || this.touchJump;
+    const jumpJustPressed =
+      Phaser.Input.Keyboard.JustDown(this.cursors.up) ||
+      Phaser.Input.Keyboard.JustDown(this.cursors.space) ||
+      this.touchJumpJustPressed ||
+      (jumpDown && !this.previousJumpDown);
+
+    const dashDown = this.keyShift.isDown || this.touchDash;
+    const dashJustPressed =
+      Phaser.Input.Keyboard.JustDown(this.keyShift) ||
+      this.touchDashJustPressed ||
+      (dashDown && !this.previousDashDown);
+
+    this.touchJumpJustPressed = false;
+    this.touchDashJustPressed = false;
+    this.previousJumpDown = jumpDown;
+    this.previousDashDown = dashDown;
+
+    return { left, right, jumpDown, jumpJustPressed, dashJustPressed };
+  }
+}
+</file>
+
+<file path="src/math/generator/additionGenerator.ts">
+import type { MathQuestion } from "../types.ts";
+import { createRng, randomInt } from "./random.ts";
+
+export interface AdditionOptions {
+  /** Maximum total the sum may reach (e.g. 5, 10, 20). */
+  maxTotal: number;
+  /** Number of answer choices to generate, including the correct one. */
+  choiceCount?: number;
+  difficulty?: number;
+  seed?: number;
+}
+
+let questionCounter = 0;
+
+/**
+ * Generates an addition question where operandA + operandB <= maxTotal,
+ * with a set of unique, plausible incorrect answer choices.
+ */
+export function generateAdditionQuestion(options: AdditionOptions): MathQuestion {
+  const { maxTotal, choiceCount = 3, difficulty = 1 } = options;
+  const rng = options.seed !== undefined ? createRng(options.seed + questionCounter) : Math.random;
+
+  const operandA = randomInt(rng, 0, maxTotal);
+  const operandB = randomInt(rng, 0, maxTotal - operandA);
+  const answer = operandA + operandB;
+
+  const choices = new Set<number>([answer]);
+  let guardCount = 0;
+  while (choices.size < choiceCount && guardCount < 100) {
+    guardCount++;
+    const spread = Math.max(2, Math.floor(maxTotal * 0.3));
+    const candidate = answer + randomInt(rng, -spread, spread);
+    if (candidate >= 0 && candidate <= maxTotal) {
+      choices.add(candidate);
+    }
+  }
+  // Fallback in case we couldn't find enough unique nearby distractors.
+  let fallback = 0;
+  while (choices.size < choiceCount && fallback <= maxTotal) {
+    choices.add(fallback);
+    fallback++;
+  }
+
+  questionCounter++;
+
+  return {
+    id: `addition-${Date.now()}-${questionCounter}`,
+    operation: "addition",
+    operandA,
+    operandB,
+    answer,
+    choices: shuffle(Array.from(choices).slice(0, choiceCount), rng),
+    difficulty,
+  };
+}
+
+function shuffle<T>(items: T[], rng: () => number): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+</file>
+
+<file path="src/math/generator/random.ts">
+/**
+ * Simple seedable pseudo-random number generator (mulberry32).
+ * Allows deterministic question generation for testing.
+ */
+export function createRng(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state |= 0;
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function randomInt(rng: () => number, min: number, max: number): number {
+  return Math.floor(rng() * (max - min + 1)) + min;
+}
+</file>
+
+<file path="src/math/types.ts">
+export type MathOperation = "addition" | "subtraction" | "multiplication";
+
+export interface MathQuestion {
+  id: string;
+  operation: MathOperation;
+  operandA: number;
+  operandB: number;
+  answer: number;
+  choices: number[];
+  difficulty: number;
+}
+</file>
+
+<file path="src/ui/TouchControls.ts">
+import Phaser from "phaser";
+import type { InputManager } from "../game/systems/InputManager.ts";
+
+const BUTTON_RADIUS = 40;
+const BUTTON_ALPHA = 0.5;
+const MARGIN = 28;
+
+/**
+ * Virtual on-screen buttons for touch devices. Only rendered when the
+ * game detects a touch-capable device. Wires directly into InputManager
+ * so the rest of the gameplay code stays input-source agnostic.
+ *
+ * Buttons reposition themselves on RESIZE/orientation change so they stay
+ * anchored to the bottom corners regardless of how the canvas is scaled.
+ */
+export class TouchControls {
+  private readonly container: Phaser.GameObjects.Container;
+  private readonly leftBtn: Phaser.GameObjects.Container;
+  private readonly rightBtn: Phaser.GameObjects.Container;
+  private readonly jumpBtn: Phaser.GameObjects.Container;
+  private readonly dashBtn: Phaser.GameObjects.Container;
+  private readonly scene: Phaser.Scene;
+
+  constructor(scene: Phaser.Scene, input: InputManager) {
+    this.scene = scene;
+    this.container = scene.add.container(0, 0).setDepth(999).setScrollFactor(0);
+
+    this.leftBtn = this.createButton(scene, "<");
+    this.rightBtn = this.createButton(scene, ">");
+    this.jumpBtn = this.createButton(scene, "^");
+    this.dashBtn = this.createButton(scene, ">>", BUTTON_RADIUS * 0.8);
+
+    this.container.add([this.leftBtn, this.rightBtn, this.jumpBtn, this.dashBtn]);
+    this.reposition();
+
+    this.bindHold(this.leftBtn, (pressed) => input.setTouchLeft(pressed));
+    this.bindHold(this.rightBtn, (pressed) => input.setTouchRight(pressed));
+    this.bindHold(this.jumpBtn, (pressed) => input.setTouchJump(pressed));
+    this.bindHold(this.dashBtn, (pressed) => input.setTouchDash(pressed));
+
+    scene.scale.on(Phaser.Scale.Events.RESIZE, () => this.reposition());
+  }
+
+  private createButton(scene: Phaser.Scene, label: string, radius = BUTTON_RADIUS): Phaser.GameObjects.Container {
+    const circle = scene.add.circle(0, 0, radius, 0xffffff, BUTTON_ALPHA).setStrokeStyle(2, 0xffffff, 0.8);
+    const text = scene.add
+      .text(0, 0, label, { fontSize: "26px", fontStyle: "bold", color: "#000000" })
+      .setOrigin(0.5);
+    const button = scene.add.container(0, 0, [circle, text]);
+    button.setSize(radius * 2, radius * 2);
+    // Slightly larger hit area than the visual for forgiving touch targets.
+    button.setInteractive(new Phaser.Geom.Circle(0, 0, radius * 1.15), Phaser.Geom.Circle.Contains);
+    return button;
+  }
+
+  private bindHold(button: Phaser.GameObjects.Container, onChange: (pressed: boolean) => void): void {
+    button.on("pointerdown", () => onChange(true));
+    button.on("pointerup", () => onChange(false));
+    button.on("pointerupoutside", () => onChange(false));
+    // Don't release on pointerout — fingers drift during play and releasing
+    // mid-hold feels broken. Only release on explicit pointer up.
+  }
+
+  /** Recompute button positions from the current canvas size. */
+  private reposition(): void {
+    const { width, height } = this.scene.scale;
+    const bottomY = height - BUTTON_RADIUS - MARGIN;
+
+    // Left cluster: < >  (bottom-left corner)
+    this.leftBtn.setPosition(MARGIN + BUTTON_RADIUS, bottomY);
+    this.rightBtn.setPosition(MARGIN + BUTTON_RADIUS * 3 + 16, bottomY);
+
+    // Right cluster: dash then jump, with comfortable spacing (bottom-right).
+    // Jump is the rightmost (thumb's natural rest); dash sits to its left
+    // with enough gap to avoid mis-taps.
+    this.jumpBtn.setPosition(width - MARGIN - BUTTON_RADIUS, bottomY);
+    this.dashBtn.setPosition(width - MARGIN - BUTTON_RADIUS * 3 - 24, bottomY);
+  }
+
+  setVisible(visible: boolean): void {
+    this.container.setVisible(visible);
+  }
+
+  destroy(): void {
+    this.scene.scale.off(Phaser.Scale.Events.RESIZE, this.reposition, this);
+    this.container.destroy();
+  }
+}
+
+export function isTouchDevice(): boolean {
+  return "ontouchstart" in window || navigator.maxTouchPoints > 0;
+}
+</file>
+
+<file path="src/main.ts">
+import Phaser from "phaser";
+import { BootScene } from "./game/scenes/BootScene.ts";
+import { PreloadScene } from "./game/scenes/PreloadScene.ts";
+import { MainMenuScene } from "./game/scenes/MainMenuScene.ts";
+import { LevelScene } from "./game/scenes/LevelScene.ts";
+import { ResultsScene } from "./game/scenes/ResultsScene.ts";
+import { EndlessScene } from "./game/scenes/EndlessScene.ts";
+import { GameOverScene } from "./game/scenes/GameOverScene.ts";
+
+const config: Phaser.Types.Core.GameConfig = {
+  type: Phaser.AUTO,
+  parent: "app",
+  width: 960,
+  height: 540,
+  backgroundColor: "#0f172a",
+  pixelArt: true,
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
+  physics: {
+    default: "arcade",
+    arcade: {
+      gravity: { x: 0, y: 900 },
+      debug: false,
+    },
+  },
+  fps: {
+    target: 60,
+  },
+  scene: [BootScene, PreloadScene, MainMenuScene, EndlessScene, GameOverScene, LevelScene, ResultsScene],
+};
+
+new Phaser.Game(config);
+</file>
+
+<file path="src/style.css">
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0f172a;
+  touch-action: none;
+  /* Respect notched-device safe areas (iPhone X+). */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Orientation prompt overlay shown on portrait phones. */
+#orient-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0f172a;
+  color: #f5efe2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 9999;
+  font-family: sans-serif;
+  padding: 24px;
+}
+
+#orient-overlay .icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: rotate 2s ease-in-out infinite;
+}
+
+#orient-overlay .msg {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+@keyframes rotate {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  #orient-overlay {
+    display: flex;
+  }
+}
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="AGENTS.md">
+# Math Quest (gaim-html5)
+
+HTML5 educational platformer built with **Phaser 3 + TypeScript + Vite**.
+See project plan discussed with the user for the full Epic/Feature/Task backlog.
+
+## Commands
+
+- `npm run dev` — start Vite dev server (http://localhost:5173)
+- `npm run build` — type-check (`tsc`) then produce a production build in `dist/`
+- `npm run preview` — preview the production build locally
+- `npx tsc --noEmit` — type-check only, no build output
+
+There is no test runner configured yet. When adding tests (e.g. for the math
+generators in `src/math/generator/`), prefer Vitest since it integrates
+natively with the existing Vite config.
+
+## Structure
+
+```
+src/
+├── game/
+│   ├── art/        pixelArt.ts — all sprites as character maps + palette
+│   ├── scenes/     Boot, Preload, MainMenu, Endless, GameOver, Level, Results
+│   ├── entities/   Player, Monster (math-carrying patrol enemy)
+│   ├── systems/    InputManager (keyboard+touch unification), FpsMonitor
+│   ├── levels/     LevelData type
+│   └── mechanics/  Math-integrated gameplay (AnswerPlatforms, doors, enemies...)
+├── math/
+│   ├── generator/  Question generators (addition/subtraction/multiplication) + seedable RNG
+│   ├── difficulty/ Adaptive difficulty (future)
+│   └── evaluation/ Answer evaluation helpers (future)
+├── learning/       Skill + mastery tracking (future)
+├── ui/             TouchControls, HUD (future)
+├── audio/          Sound/music management (future)
+├── data/levels/    Level JSON definitions
+└── main.ts         Phaser.Game config + scene list
+```
+
+## Notes
+
+- Phaser **3.90** was chosen deliberately over the newer Phaser 4 line for
+  ecosystem maturity (tutorials, plugins, Tiled tilemap support).
+- **Art**: sprites are authored as pixel-character maps in
+  `src/game/art/pixelArt.ts` (`PALETTE` maps a char to a hex colour; a space
+  is transparent) and rasterised into Phaser textures by
+  `generatePixelTextures()` during Preload. To edit a sprite, just edit its
+  `rows`; every row in a sprite must be the same length or generation throws.
+  Art direction: lime sky, red-clay ground with olive grass caps, thobe +
+  shemagh hero.
+- Texture sizes are load-bearing: `player` must stay 32x48, `groundTile`
+  64x64, `platformTile` 64x24, `answerPlatform` 80x20, `finishFlag` 40x64,
+  since level layout and physics bodies are tuned to them. Change `scale` or
+  row counts only together with the level data.
+- `LevelScene` builds terrain from a lightweight JSON format
+  (`src/data/levels/*.json` + `LevelData` type) rather than full Tiled maps;
+  migrate to `this.load.tilemapTiledJSON` + `Phaser.Tilemaps` when real
+  tilesets are introduced (Feature 3.1).
+- Scale mode is `Phaser.Scale.FIT` with `CENTER_BOTH` for responsiveness.
+  Touch controls auto-enable via `isTouchDevice()` in `src/ui/TouchControls.ts`.
+- **Mobile support**: `index.html` viewport locks zoom (`user-scalable=no`)
+  and uses `viewport-fit=cover` for notched devices; `style.css` applies
+  `env(safe-area-inset-*)` padding and `touch-action: none`. A CSS-only
+  orientation overlay (`#orient-overlay`) prompts the player to rotate to
+  landscape on portrait phones. `TouchControls` repositions its buttons on
+  `Scale.RESIZE` (orientation change) and uses forgiving hit areas; it does
+  NOT release on `pointerout` (fingers drift during play). Buttons: left/right
+  (bottom-left), jump (bottom-right), dash (left of jump).
+- **Endless mode** (`EndlessScene`) is the default game mode launched from the
+  MainMenu "Play" button. Terrain, pits, coins, and math-carrying monsters
+  (`Monster`) are generated procedurally as the player advances; ground tiles
+  and monsters behind the player are recycled to bound memory. The player has
+  3 lives (heart icons HUD); a wrong answer, a side-hit from a monster, or
+  falling in a pit costs a life and respawns at the last safe ground. Score
+  scales difficulty (`currentMaxTotal()` grows with score). `GameOverScene`
+  shows the final score with Retry/Menu buttons. The original fixed
+  `LevelScene` is still reachable via the "Level 1" button for testing.
+- **Player movement** is tuned for an energetic feel: `MOVE_SPEED` 250,
+  `ACCELERATION` 1500, `JUMP_VELOCITY` -490, with coyote time + jump
+  buffering, up to 2 air jumps, and a **dash** (Shift / touch ">>" button)
+  with a 600ms cooldown. Squash & stretch tweens fire on jump/land. The
+  player exposes `dashedThisFrame` / `airJumpedThisFrame` so scenes can
+  spawn particle trails.
+- **Audio** is fully procedural via the Web Audio API — no binary sound
+  files. `src/audio/AudioManager.ts` (registered on `game.registry` key
+  `"audio"` in `BootScene`) synthesises jump/coin/defeat/damage/lucky/
+  wrong/correct SFX and a fast arpeggio background loop. The context starts
+  suspended; `resume()` + `startMusic()` are called on the first user
+  gesture in `MainMenuScene`. A mute toggle lives in both the main menu and
+  the in-game HUD.
+- **Juice / feedback** helpers live in `src/game/systems/Feedback.ts`:
+  `shake`, `flash`, `popText` (floating score text), and `burstParticles`
+  (uses the `particle` sprite from `pixelArt.ts`). Scenes call these on
+  hits, defeats, correct/wrong answers, and lucky-box opens.
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Math Quest</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="orient-overlay">
+      <div class="icon">[ &nbsp;&rarr;&nbsp; ]</div>
+      <div class="msg">Please rotate your device to landscape mode to play Math Quest.</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "gaim-html5",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2",
+    "vite": "^8.2.2"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  }
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "lib": ["ES2023", "DOM"],
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="README.md">
+# Math Quest
+
+An educational HTML5 platformer where you jump, dash, and solve math problems to defeat monsters and cross the desert. Built with **Phaser 3 + TypeScript + Vite**, with fully procedural art and audio — no binary asset files.
+
+![Math Quest](public/math-quest.png)
+
+---
+
+## Overview
+
+Math Quest is a retro-styled educational platformer with a Saudi/Gulf art direction: a lime sky, red-clay ground with olive grass caps, and a hero dressed in a thobe and shemagh. The core gameplay loop fuses math practice with classic platformer mechanics — instead of clicking buttons to answer, you **jump onto the platform holding the correct answer** to defeat a monster or bridge a pit.
+
+The game ships with two modes:
+
+- **Endless mode** (default, launched from the **Play** button): a procedurally generated runner where terrain, pits, coins, lucky boxes, and math-carrying monsters spawn endlessly as you advance. Difficulty scales with your score — sums get bigger and monsters appear more often. You have 3 lives (with a chance to earn more from lucky boxes).
+- **Level mode** (the **Level 1** button): a fixed, hand-authored level (`addition-01`) with a math challenge that bridges a pit so you can reach the finish flag. Completing it shows a star rating based on accuracy.
+
+---
+
+## Features
+
+- **Math-integrated gameplay** — answer questions by physically landing on the correct floating answer platform. Wrong answers crumble away so you can retry.
+- **Energetic player movement** — acceleration-based running, coyote time + jump buffering, up to 2 air jumps, and a dash (Shift / `>>` button) with a 600 ms cooldown. Squash & stretch animations fire on jump and land.
+- **Math-carrying monsters** — patrolling desert critters hover an addition question above their heads. Stomp on the correct answer platform to defeat them; a side-hit costs you a life.
+- **Procedural endless world** — terrain segments (solid ground, pits, floating platforms, monster arenas) generate as you advance. Ground tiles, coins, and monsters behind you are recycled to bound memory.
+- **Adaptive difficulty** — the max sum total and monster spawn rate grow with your score, keeping the challenge steady as you improve.
+- **Pickups** — coins (+1), and rare **lucky boxes** that grant a bonus: extra life, a bundle of points, or a few coins.
+- **Lives & respawn** — 3 hearts shown in the HUD. A wrong answer, a monster side-hit, or falling into a pit costs a life and respawns you at the last safe ground (with brief invulnerability).
+- **Fully procedural audio** — every sound effect and the background music loop are synthesised live with the Web Audio API. No binary sound files.
+- **Touch + keyboard support** — a unified `InputManager` blends both; on-screen virtual buttons auto-appear on touch devices.
+- **Responsive & mobile-ready** — `Phaser.Scale.FIT` with `CENTER_BOTH`, notched-device safe-area insets, and a portrait orientation prompt that asks players to rotate to landscape.
+
+---
+
+## Controls
+
+| Action          | Keyboard                    | Touch        |
+| --------------- | --------------------------- | ------------ |
+| Move left/right | Arrow keys / `A` `D`        | `<` `>`      |
+| Jump (x3)       | `Space` / `Up`              | `^`          |
+| Dash            | `Shift`                     | `>>`         |
+| Mute toggle     | — (on-screen Sound button)  | Sound button |
+
+> Tip: hold jump for a higher jump (variable jump height). Tap again in mid-air for an air jump, up to two times.
+
+---
+
+## Tech Stack
+
+- **[Phaser 3.90](https://phaser.io/)** — the 2D game framework (chosen over the newer Phaser 4 line for ecosystem maturity and Tiled tilemap support).
+- **TypeScript ~6.0** — strict, type-checked build.
+- **[Vite 8](https://vite.dev/)** — dev server, HMR, and production bundler.
+- **Web Audio API** — procedural SFX and music synthesis.
+
+No external art or audio assets are loaded — all sprites are authored as pixel character maps in code and rasterised into Phaser textures at boot.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (a recent LTS version) and npm.
+
+### Install & run
+
+```bash
+npm install      # install dependencies
+npm run dev      # start the Vite dev server (http://localhost:5173)
+```
+
+Open <http://localhost:5173> in your browser. Click anywhere (or press a key) on the main menu to unlock audio.
+
+### Build & preview
+
+```bash
+npm run build    # type-check with tsc, then build to dist/
+npm run preview  # serve the production build locally
+```
+
+### Type-check only
+
+```bash
+npx tsc --noEmit
+```
+
+> There is no test runner configured yet. When adding tests (e.g. for the math generators in `src/math/generator/`), prefer [Vitest](https://vitest.dev/) since it integrates natively with the existing Vite config.
+
+---
+
+## Project Structure
+
+```
+src/
+├── game/
+│   ├── art/        pixelArt.ts — all sprites as character maps + palette
+│   ├── scenes/     Boot, Preload, MainMenu, Endless, GameOver, Level, Results
+│   ├── entities/   Player, Monster (math-carrying patrol enemy)
+│   ├── systems/    InputManager (keyboard+touch unification), FpsMonitor, Feedback
+│   ├── levels/     LevelData type
+│   └── mechanics/  AnswerPlatforms (the core math-jump mechanic)
+├── math/
+│   ├── generator/  Question generators (addition) + seedable RNG
+│   ├── difficulty/ Adaptive difficulty (future)
+│   └── evaluation/ Answer evaluation helpers (future)
+├── learning/       Skill + mastery tracking (future)
+├── ui/             TouchControls (auto-enable on touch devices)
+├── audio/          AudioManager + sfx (procedural Web Audio synthesis)
+├── data/levels/    Level JSON definitions
+└── main.ts         Phaser.Game config + scene list
+```
+
+---
+
+## How the Math Works
+
+Questions are generated by `src/math/generator/additionGenerator.ts`. Given a `maxTotal`, it picks two operands whose sum stays within the limit, then produces a set of unique, plausible distractor choices (near the correct answer, capped to the `maxTotal` range) and shuffles them.
+
+```ts
+const q = generateAdditionQuestion({ maxTotal: 15, choiceCount: 3 });
+// e.g. { operandA: 6, operandB: 4, answer: 10, choices: [8, 10, 12] }
+```
+
+The `MathQuestion` type (`src/math/types.ts`) supports `addition`, `subtraction`, and `multiplication`; only addition is implemented so far. The seedable RNG (`src/math/generator/random.ts`) makes future level replay/debugging deterministic.
+
+---
+
+## Roadmap
+
+- [ ] Subtraction & multiplication question generators
+- [ ] Adaptive difficulty engine (`src/math/difficulty/`)
+- [ ] Skill & mastery tracking (`src/learning/`)
+- [ ] Tiled tilemap support for richer level art
+- [ ] Tests (Vitest) for the math generators
+
+---
+
+## License
+
+This project is private and currently has no license file. Add one before any public distribution.
+
+---
+
+---
+
+# Math Quest — بالعربية
+
+لعبة منصّات (platformer) تعليمية بتصميم ريترو، تجمع بين القفز والجري وحل المسائل الحسابية لهزيمة الوحوش وعبور الصحراء. مبنية بـ **Phaser 3 + TypeScript + Vite**، مع رسم وشخصيات وأصوات مُولّدة برمجيًا بالكامل — بدون أي ملفات صور أو صوت خارجية.
+
+![Math Quest](public/math-quest.png)
+
+## نبذة
+
+تتميّز اللعبة بهوية بصرية سعودية/خليجية: سماء ليمونية، أرض طينية حمراء مع أغطية عشب زيتونية، وبطل يرتدي الثوب والشماغ. الفكرة الأساسية تدمج الحساب مع ميكانيكا ألعاب المنصّات — بدل اختيار الإجابة بالضغط، **تقفز فوق المنصّة التي تحمل الإجابة الصحيحة** لهزيمة وحش أو لعبور حفرة.
+
+تضم اللعبة وضعين:
+
+- **الوضع اللانهائي** (الافتراضي، عبر زر **Play**): عالم يُولَّد إجرائيًا أثناء تقدّمك — تضاريس وحفر وعملات وصناديق حظ ووحوش تحمل مسائل حسابية. تزداد الصعوبة مع ارتفاع نتيجتك، ولك 3 أرواح (يمكنك كسب المزيد من صناديق الحظ).
+- **وضع المراحل** (زر **Level 1**): مرحلة ثابتة (`addition-01`) تتطلّب حل مسألة لبناء جسر فوق حفرة للوصول إلى خط النهاية. يُحتسب تقييم بالنجوم حسب دقتك.
+
+## المميزات
+
+- **دمج الحساب مع اللعب** — تُجيب بالقفز على المنصّة الصحيحة؛ والإجابة الخاطئة تتفتّت لتتمكّن من المحاولة مجددًا.
+- **حركة ديناميكية** — تسارع أثناء الجري، وزمن تسامح للقفز (coyote time)، وقفزة هوائية مزدوجة، واندفاع (dash) بفترة تبريد 600 ملّي ثانية، مع أنيميشن ضغط/تمدّد عند القفز والهبوط.
+- **وحوش تحمل مسائل** — مخلوقات صحراوية تطارد وتحلّق مسألة جمع فوقها. اطّعن على المنصّة الصحيحة لهزيمتها؛ والاصطدام جانبيًا يكلّفك روحًا.
+- **عالم لانهائي إجرائي** — تُولّد القطع أثناء تقدّمك، وتُعاد تدوير القطع خلفك لتوفير الذاكرة.
+- **صعوبة تكيّفية** — يزيد أكبر مجموع للجمع ومعدّل ظهور الوحوش مع نتيجتك.
+- **مكافآت** — عملات (+1)، وصناديق حظ نادرة تمنح روحًا إضافية أو نقاطًا أو عملات.
+- **أرواح وإعادة ظهور** — 3 قلوب تظهر في الواجهة؛ الإجابة الخاطئة أو الاصطدام الجانبي أو السقوط في حفرة يكلّف روحًا ويعيدك لآخر أرض آمنة (مع مناعة لحظية).
+- **صوت مُولَّد بالكامل** — جميع المؤثرات والموسيقى تُركّب مباشرةً عبر Web Audio API دون أي ملفات صوت.
+- **دعم اللمس ولوحة المفاتيح** — أزرار لمسية تظهر تلقائيًا على الأجهزة اللمسية.
+- **متجاوبة وجاهزة للجوال** — ملاءمة تلقائية مع مراعاة حواف الشاشات ذات النتوءات، ورسالة تطلب تدوير الجهاز لوضع أفقي.
+
+## التحكّم
+
+| الإجراء          | لوحة المفاتيح               | اللمس        |
+| ---------------- | --------------------------- | ------------ |
+| تحرّك يسار/يمين  | الأسهم / `A` `D`            | `<` `>`      |
+| قفز (×3)         | `Space` / السهم للأعلى      | `^`          |
+| اندفاع (Dash)    | `Shift`                     | `>>`         |
+| كتم الصوت        | زر Sound على الشاشة         | زر Sound     |
+
+> نصيحة: اضغط مع الاستمرار للقفز أعلى (ارتفاع قفز متغيّر)، واضغط مجددًا في الهواء لقفزة هوائية (حتى مرتين).
+
+## التقنيات
+
+- **[Phaser 3.90](https://phaser.io/)** — محرّك الألعاب ثنائي الأبعاد.
+- **TypeScript ~6.0** — بناء مع فحص أنواع صارم.
+- **[Vite 8](https://vite.dev/)** — خادم تطوير وبناء الإنتاج.
+- **Web Audio API** — توليد المؤثرات والموسيقى.
+
+## التشغيل
+
+```bash
+npm install      # تثبيت الاعتماديات
+npm run dev      # تشغيل خادم التطوير (http://localhost:5173)
+```
+
+افتح <http://localhost:5173> في المتصفح، واضغط في أي مكان بقائمة البداية لتفعيل الصوت.
+
+```bash
+npm run build    # فحص الأنواع ثم البناء إلى dist/
+npm run preview  # معاينة نسخة الإنتاج محليًا
+npx tsc --noEmit # فحص الأنواع فقط
+```
+
+## كيف يعمل الحساب
+
+تُولَّد المسائل في `src/math/generator/additionGenerator.ts`: عند تحديد `maxTotal` يختار المولّد حدين مجموعهما ضمن الحد، ثم ينتج إجابات مضلِّلة فريدة وقريبة من الصحيحة ويخلطها.
+
+```ts
+const q = generateAdditionQuestion({ maxTotal: 15, choiceCount: 3 });
+// مثال: { operandA: 6, operandB: 4, answer: 10, choices: [8, 10, 12] }
+```
+
+النوع `MathQuestion` يدعم الجمع والطرح والضرب، لكن الجمع وحده مُنفّذ حاليًا. المولّد العشوائي القابل للبذر يجعل إعادة عرض المراحل وتصحيح الأخطاء حتمية مستقبلاً.
+
+## خارطة الطريق
+
+- [ ] مولّدات الطرح والضرب
+- [ ] محرّك الصعوبة التكيّفية
+- [ ] تتبّع المهارات والإتقان
+- [ ] دعم خرائط Tiled لرسومات أغنى
+- [ ] اختبارات (Vitest) لمولّدات الحساب
+
+## الترخيص
+
+هذا المشروع خاصّ ولا يملك ملف ترخيص حاليًا. أضِف ترخيصًا قبل أي توزيع عام.
+# math-quest-game
+</file>
+
+</files>

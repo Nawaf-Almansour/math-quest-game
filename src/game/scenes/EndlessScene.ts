@@ -4,16 +4,26 @@ import { Monster } from "../entities/Monster.ts";
 import { InputManager } from "../systems/InputManager.ts";
 import { FpsMonitor } from "../systems/FpsMonitor.ts";
 import { TouchControls, isTouchDevice } from "../../ui/TouchControls.ts";
+import { HUD } from "../../ui/HUD.ts";
+import { DayNightCycle } from "../systems/DayNightCycle.ts";
+import { SaudiBackdrop } from "../art/SaudiBackdrop.ts";
 import { generateAdditionQuestion } from "../../math/generator/additionGenerator.ts";
 import { SKY_COLOR, TEAL_ACCENT } from "../art/pixelArt.ts";
 import type { AudioManager } from "../../audio/AudioManager.ts";
 import { shake, flash, popText, burstParticles } from "../systems/Feedback.ts";
+import { CameraDirector } from "../systems/CameraDirector.ts";
+import type { SaveService } from "../../save/SaveService.ts";
+import type { Profile } from "../../save/types.ts";
+import type { Analytics } from "../../analytics/Analytics.ts";
 
 const TILE = 64;
 const GROUND_Y = 448;
 const VIEW_H = 540;
 const START_LIVES = 3;
 const RECYCLE_BEHIND = 900;
+const STEP_SIZE = 24; // height of each terrain step (px)
+const MAX_RISE = 160; // max height above base ground
+const MAX_DROP = 64; // max depth below base ground
 
 interface Segment {
   startX: number;
@@ -39,14 +49,15 @@ export class EndlessScene extends Phaser.Scene {
   private segments: Segment[] = [];
   private frontierX = 0;
   private worldEndX = 0;
+  private currentGroundY = GROUND_Y; // tracks terrain elevation as it rises/falls
   private lives = START_LIVES;
   private score = 0;
   private monstersDefeated = 0;
   private lastSafeX = 80;
   private lastSafeY = GROUND_Y - 48;
   private invulnerableUntil = 0;
-  private heartIcons: Phaser.GameObjects.Image[] = [];
-  private scoreText!: Phaser.GameObjects.Text;
+  private hud?: HUD;
+  private dayNight?: DayNightCycle;
   private questionText?: Phaser.GameObjects.Text;
   private hint?: Phaser.GameObjects.Text;
   private rng: () => number;
@@ -54,6 +65,10 @@ export class EndlessScene extends Phaser.Scene {
   private rainClouds: { image: Phaser.GameObjects.Image; drops: Phaser.GameObjects.Image[] }[] = [];
   private nextCloudSpawnX = 0;
   private audio?: AudioManager;
+  private cameraDirector?: CameraDirector;
+  private saveService?: SaveService;
+  private profile?: Profile;
+  private analytics?: Analytics;
 
   constructor() {
     super("Endless");
@@ -66,6 +81,7 @@ export class EndlessScene extends Phaser.Scene {
     this.monstersDefeated = 0;
     this.frontierX = 0;
     this.worldEndX = 0;
+    this.currentGroundY = GROUND_Y;
     this.lastSafeX = 80;
     this.lastSafeY = GROUND_Y - 48;
     this.invulnerableUntil = 0;
@@ -75,18 +91,32 @@ export class EndlessScene extends Phaser.Scene {
     this.rainClouds = [];
     this.nextCloudSpawnX = 0;
     this.audio = this.game.registry.get("audio") as AudioManager | undefined;
+    this.saveService = this.game.registry.get("save") as SaveService | undefined;
+    this.profile = this.game.registry.get("profile") as Profile | undefined;
+    this.analytics = this.game.registry.get("analytics") as Analytics | undefined;
+    // Increment session count.
+    if (this.profile) {
+      this.profile.stats.totalSessions++;
+    }
+    this.analytics?.emit("session_started", {});
+    this.audio?.setMood("exploration");
 
     this.cameras.main.setBackgroundColor(SKY_COLOR);
     // No bottom world bound: the player must be able to fall past the
     // visible area into a pit so the death check can trigger.
-    this.physics.world.setBounds(0, 0, 4096, VIEW_H, true, true, true, false);
-    this.cameras.main.setBounds(0, 0, 4096, VIEW_H);
+    // World is taller to accommodate terrain elevation changes.
+    this.physics.world.setBounds(0, -200, 4096, VIEW_H + 300, true, true, true, false);
+    this.cameras.main.setBounds(0, -200, 4096, VIEW_H + 300);
 
     this.ground = this.physics.add.staticGroup();
     this.coins = this.physics.add.staticGroup();
     this.luckyBoxes = this.physics.add.staticGroup();
 
     this.buildBackdrop();
+    // Saudi-themed parallax backdrop (mountains, dunes, palms, buildings).
+    new SaudiBackdrop(this, 4096);
+    // Day/night cycle with 90s full cycle.
+    this.dayNight = new DayNightCycle(this, { cycleDurationMs: 90000, startTime: "day" });
     this.buildPlayer();
     this.buildHud();
 
@@ -99,6 +129,10 @@ export class EndlessScene extends Phaser.Scene {
     if (import.meta.env.DEV) new FpsMonitor(this);
 
     this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
+    this.cameraDirector = new CameraDirector(this.cameras.main, this.player, 250);
+    if (this.profile?.settings.reducedMotion) {
+      this.cameraDirector.setReducedMotion(true);
+    }
   }
 
   private buildBackdrop(): void {
@@ -200,44 +234,8 @@ export class EndlessScene extends Phaser.Scene {
   }
 
   private buildHud(): void {
-    this.heartIcons = [];
-    for (let i = 0; i < START_LIVES; i++) {
-      const heart = this.add
-        .image(28 + i * 26, 28, "heart")
-        .setScrollFactor(0)
-        .setDepth(100)
-        .setScale(1.4);
-      this.heartIcons.push(heart);
-    }
-    this.scoreText = this.add
-      .text(this.scale.width - 16, 20, "0", {
-        fontFamily: "sans-serif",
-        fontSize: "26px",
-        fontStyle: "bold",
-        color: "#ffffff",
-        backgroundColor: "#00000060",
-        padding: { x: 10, y: 4 },
-      })
-      .setOrigin(1, 0)
-      .setScrollFactor(0)
-      .setDepth(100);
-
-    // Mute toggle (top-left, below hearts).
-    const muteBtn = this.add
-      .text(28, 52, this.audio?.isMuted() ? "Mute" : "Sound", {
-        fontFamily: "sans-serif",
-        fontSize: "14px",
-        color: "#ffffff",
-        backgroundColor: "#00000060",
-        padding: { x: 6, y: 2 },
-      })
-      .setScrollFactor(0)
-      .setDepth(100)
-      .setInteractive({ useHandCursor: true });
-    muteBtn.on("pointerdown", () => {
-      const muted = this.audio?.toggleMute() ?? false;
-      muteBtn.setText(muted ? "Mute" : "Sound");
-    });
+    this.hud = new HUD(this);
+    this.hud.initEndless(START_LIVES);
   }
 
   /** Difficulty curve: maxTotal grows with score, capped at 60. */
@@ -255,70 +253,127 @@ export class EndlessScene extends Phaser.Scene {
     const roll = this.rng();
 
     // Segment types: solid ground (always first), ground+pits, platforms,
-    // monster arena. Keep the very first segment safe.
-    let kind: "solid" | "pit" | "platforms" | "monster";
+    // monster arena, hill (rising terrain), valley (descending terrain).
+    // Keep the very first segment safe and flat.
+    let kind: "solid" | "pit" | "platforms" | "monster" | "hill" | "valley";
     if (this.frontierX < 640) {
       kind = "solid";
-    } else if (roll < 0.25) {
+    } else if (roll < 0.15) {
       kind = "solid";
-    } else if (roll < 0.55) {
+    } else if (roll < 0.40) {
       kind = "pit";
-    } else if (roll < 0.78) {
+    } else if (roll < 0.58) {
       kind = "platforms";
-    } else {
+    } else if (roll < 0.73) {
       kind = "monster";
+    } else if (roll < 0.87) {
+      kind = "hill";
+    } else {
+      kind = "valley";
     }
 
-    const segLen = kind === "solid" ? 4 + Math.floor(this.rng() * 3) : 4 + Math.floor(this.rng() * 3);
+    const segLen = 4 + Math.floor(this.rng() * 3);
     const segStart = this.frontierX;
     const segEnd = segStart + segLen * TILE;
 
     const tiles: Phaser.Physics.Arcade.Sprite[] = [];
 
-    if (kind === "pit") {
-      // Solid run then a 1-2 tile gap.
+    if (kind === "hill") {
+      // Terrain rises in steps — each tile is higher than the last.
+      const totalRise = Math.min(MAX_RISE, 2 + Math.floor(this.rng() * 5)) * STEP_SIZE;
+      const stepPerTile = totalRise / segLen;
+      for (let i = 0; i < segLen; i++) {
+        const tx = segStart + i * TILE + TILE / 2;
+        const tileY = this.currentGroundY + 32 - stepPerTile * i;
+        const t = this.ground.create(tx, tileY, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(t);
+      }
+      this.currentGroundY -= totalRise;
+      // Occasionally scatter coins on the hill.
+      if (this.rng() < 0.4) {
+        const cx = segStart + TILE + Math.floor(this.rng() * (segLen - 1)) * TILE + TILE / 2;
+        const cy = this.currentGroundY - 30 + totalRise * 0.5;
+        this.coins.create(cx, cy, "coin");
+      }
+    } else if (kind === "valley") {
+      // Terrain descends in steps, then levels back to base ground.
+      const totalDrop = Math.min(MAX_DROP, 2 + Math.floor(this.rng() * 3)) * STEP_SIZE;
+      const halfLen = Math.floor(segLen / 2);
+      // First half: descend.
+      for (let i = 0; i < halfLen; i++) {
+        const tx = segStart + i * TILE + TILE / 2;
+        const tileY = this.currentGroundY + 32 + (totalDrop / halfLen) * i;
+        const t = this.ground.create(tx, tileY, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(t);
+      }
+      // Second half: ascend back toward base.
+      for (let i = halfLen; i < segLen; i++) {
+        const tx = segStart + i * TILE + TILE / 2;
+        const tileY = this.currentGroundY + 32 + totalDrop - (totalDrop / (segLen - halfLen)) * (i - halfLen);
+        const t = this.ground.create(tx, tileY, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(t);
+      }
+      // Valley returns to the starting elevation.
+    } else if (kind === "pit") {
+      // Solid run then a 1-2 tile gap, at current elevation.
       const solid = segLen - (1 + Math.floor(this.rng() * 2));
       for (let i = 0; i < solid; i++) {
         const tx = segStart + i * TILE + TILE / 2;
-        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        const t = this.ground.create(tx, this.currentGroundY + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
         tiles.push(t);
       }
-      // gap occupies the remaining tiles; nothing created there.
     } else if (kind === "platforms") {
-      // Solid ground underneath, plus floating platforms with coins above.
+      // Solid ground underneath at current elevation, plus floating platforms.
       for (let i = 0; i < segLen; i++) {
         const tx = segStart + i * TILE + TILE / 2;
-        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        const t = this.ground.create(tx, this.currentGroundY + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
         tiles.push(t);
       }
-      const platY = GROUND_Y - 120 - Math.floor(this.rng() * 60);
+      const platY = this.currentGroundY - 120 - Math.floor(this.rng() * 60);
       const platTiles = 2 + Math.floor(this.rng() * 2);
       const platX = segStart + TILE + Math.floor(this.rng() * (segLen - platTiles - 1)) * TILE;
       for (let i = 0; i < platTiles; i++) {
-        this.ground.create(platX + i * TILE, platY, "platformTile");
+        const pt = this.ground.create(platX + i * TILE, platY, "platformTile") as Phaser.Physics.Arcade.Sprite;
+        tiles.push(pt);
       }
       for (let i = 0; i < platTiles; i++) {
         this.coins.create(platX + i * TILE + TILE / 2, platY - 30, "coin");
       }
     } else if (kind === "monster") {
-      // Solid ground with a monster carrying a math question.
+      // Solid ground with a monster, at current elevation.
       for (let i = 0; i < segLen; i++) {
         const tx = segStart + i * TILE + TILE / 2;
-        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+        const t = this.ground.create(tx, this.currentGroundY + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
         tiles.push(t);
       }
       this.spawnMonster(segStart + segLen * TILE * 0.5, maxTotal);
     } else {
-      // solid
-      for (let i = 0; i < segLen; i++) {
-        const tx = segStart + i * TILE + TILE / 2;
-        const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
-        tiles.push(t);
+      // solid — flat ground at current elevation, with gradual return to base.
+      // If we're elevated, gradually step back toward GROUND_Y.
+      const elevationDiff = GROUND_Y - this.currentGroundY;
+      if (Math.abs(elevationDiff) > STEP_SIZE) {
+        // Step back toward base ground over this segment.
+        const stepPerTile = elevationDiff / segLen;
+        for (let i = 0; i < segLen; i++) {
+          const tx = segStart + i * TILE + TILE / 2;
+          const tileY = this.currentGroundY + 32 - stepPerTile * i;
+          const t = this.ground.create(tx, tileY, "groundTile") as Phaser.Physics.Arcade.Sprite;
+          tiles.push(t);
+        }
+        this.currentGroundY += elevationDiff * 0.6; // partial return
+      } else {
+        // Flat at base level.
+        this.currentGroundY = GROUND_Y;
+        for (let i = 0; i < segLen; i++) {
+          const tx = segStart + i * TILE + TILE / 2;
+          const t = this.ground.create(tx, GROUND_Y + 32, "groundTile") as Phaser.Physics.Arcade.Sprite;
+          tiles.push(t);
+        }
       }
       // Occasionally scatter coins on solid ground.
       if (this.rng() < 0.4) {
         const cx = segStart + TILE + Math.floor(this.rng() * (segLen - 1)) * TILE + TILE / 2;
-        this.coins.create(cx, GROUND_Y - 30, "coin");
+        this.coins.create(cx, this.currentGroundY - 30, "coin");
       }
     }
 
@@ -350,7 +405,7 @@ export class EndlessScene extends Phaser.Scene {
 
   private spawnMonster(x: number, maxTotal: number): void {
     const question = generateAdditionQuestion({ maxTotal });
-    const monster = new Monster(this, x, GROUND_Y, question, 90, {
+    const monster = new Monster(this, x, this.currentGroundY, question, 90, {
       onDefeated: (m) => {
         this.monstersDefeated++;
         this.addScore(10);
@@ -361,14 +416,18 @@ export class EndlessScene extends Phaser.Scene {
         this.monsters = this.monsters.filter((mm) => mm !== m);
         this.questionText?.destroy();
         this.questionText = undefined;
+        this.analytics?.emit("enemy_defeated", { enemyType: "monster" });
+        this.analytics?.emit("reward_collected", { rewardType: "coin", amount: 10 });
       },
       onHit: () => {
+        this.analytics?.emit("player_death", { cause: "monster", x: this.player.x, y: this.player.y });
         this.loseLife();
       },
       onWrongAnswer: () => {
         this.showHint("Wrong answer!", "#f87171");
         this.audio?.playWrong();
         shake(this, 0.01, 180);
+        this.analytics?.emit("player_death", { cause: "wrong_answer", x: this.player.x, y: this.player.y });
         this.loseLife();
       },
     });
@@ -393,7 +452,7 @@ export class EndlessScene extends Phaser.Scene {
 
   private addScore(amount: number): void {
     this.score += amount;
-    this.scoreText.setText(String(this.score));
+    this.hud?.updateScore(this.score);
   }
 
   /**
@@ -423,7 +482,7 @@ export class EndlessScene extends Phaser.Scene {
     const roll = this.rng();
     if (roll < 0.15 && this.lives < 5) {
       this.lives++;
-      this.refreshHearts();
+      this.hud?.updateHearts(this.lives);
       popText(this, box.x, box.y - 20, "Lucky! +1 Life", "#f472b6");
     } else if (roll < 0.65) {
       const pts = 5 + Math.floor(this.rng() * 16);
@@ -440,8 +499,11 @@ export class EndlessScene extends Phaser.Scene {
     if (this.time.now < this.invulnerableUntil) return;
     this.lives--;
     this.invulnerableUntil = this.time.now + 900;
-    this.refreshHearts();
+    this.hud?.updateHearts(this.lives);
     this.audio?.playDamage();
+    // Escalate music mood as the player gets into danger.
+    if (this.lives <= 1) this.audio?.setMood("combat");
+    else if (this.score > 100) this.audio?.setMood("combat");
     shake(this, 0.012, 220);
     flash(this, "#ff0000", 100);
     // Flash the player.
@@ -453,13 +515,14 @@ export class EndlessScene extends Phaser.Scene {
     if (this.lives <= 0) this.gameOver();
   }
 
-  private refreshHearts(): void {
-    for (let i = 0; i < this.heartIcons.length; i++) {
-      this.heartIcons[i].setVisible(i < this.lives);
-    }
-  }
-
   private gameOver(): void {
+    // Persist stats to the save profile.
+    if (this.profile && this.saveService) {
+      this.profile.stats.totalQuestionsAttempted += this.monstersDefeated;
+      this.profile.stats.totalCorrectAnswers += this.monstersDefeated;
+      this.saveService.save(this.profile);
+    }
+    this.analytics?.emit("session_ended", { durationMs: this.time.now });
     this.scene.start("GameOver", {
       score: this.score,
       monstersDefeated: this.monstersDefeated,
@@ -522,6 +585,13 @@ export class EndlessScene extends Phaser.Scene {
     if (!this.player || !this.inputManager) return;
     const input = this.inputManager.getState();
     this.player.update(input, delta);
+    this.player.updateAnimation();
+
+    // Smart camera follow.
+    this.cameraDirector?.update(delta, this.player.isDashing, this.player.body.velocity.x, this.player.body.velocity.y);
+
+    // Update day/night cycle.
+    this.dayNight?.update(delta);
 
     // Dash trail particle puff.
     if (this.player.dashedThisFrame) {
@@ -529,9 +599,9 @@ export class EndlessScene extends Phaser.Scene {
     }
 
     // Track last safe ground position (when standing on ground, not on a
-    // monster's answer platform).
+    // monster's answer platform). Use a wide Y range to accommodate hills.
     const onGround = this.player.body.blocked.down || this.player.body.touching.down;
-    if (onGround && this.player.y > GROUND_Y - 120 && this.player.y < GROUND_Y - 20) {
+    if (onGround && this.player.y > GROUND_Y - 250 && this.player.y < GROUND_Y + 50) {
       this.lastSafeX = this.player.x;
       this.lastSafeY = this.player.y;
     }
@@ -550,6 +620,7 @@ export class EndlessScene extends Phaser.Scene {
 
     // Fell into a pit.
     if (this.player.y > VIEW_H + 100) {
+      this.analytics?.emit("player_death", { cause: "pit", x: this.player.x, y: this.player.y });
       this.loseLife();
     }
   }

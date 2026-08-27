@@ -6,6 +6,8 @@ export interface InputState {
   jumpDown: boolean;
   jumpJustPressed: boolean;
   dashJustPressed: boolean;
+  /** Whether the sprint input is currently held. */
+  sprintDown: boolean;
 }
 
 /**
@@ -17,6 +19,7 @@ export class InputManager {
   private keyA: Phaser.Input.Keyboard.Key;
   private keyD: Phaser.Input.Keyboard.Key;
   private keyShift: Phaser.Input.Keyboard.Key;
+  private keySprint: Phaser.Input.Keyboard.Key;
 
   private touchLeft = false;
   private touchRight = false;
@@ -24,6 +27,7 @@ export class InputManager {
   private touchJumpJustPressed = false;
   private touchDash = false;
   private touchDashJustPressed = false;
+  private touchSprint = false;
   private previousJumpDown = false;
   private previousDashDown = false;
 
@@ -36,6 +40,7 @@ export class InputManager {
     this.keyA = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
     this.keyD = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
     this.keyShift = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT);
+    this.keySprint = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.C);
   }
 
   setTouchLeft(pressed: boolean): void {
@@ -60,6 +65,10 @@ export class InputManager {
     this.touchDash = pressed;
   }
 
+  setTouchSprint(pressed: boolean): void {
+    this.touchSprint = pressed;
+  }
+
   /** Call once per frame after gameplay has consumed the previous state. */
   getState(): InputState {
     const left = this.cursors.left.isDown || this.keyA.isDown || this.touchLeft;
@@ -82,6 +91,8 @@ export class InputManager {
     this.previousJumpDown = jumpDown;
     this.previousDashDown = dashDown;
 
-    return { left, right, jumpDown, jumpJustPressed, dashJustPressed };
+    const sprintDown = this.keySprint.isDown || this.touchSprint;
+
+    return { left, right, jumpDown, jumpJustPressed, dashJustPressed, sprintDown };
   }
 }

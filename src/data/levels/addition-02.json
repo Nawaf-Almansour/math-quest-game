@@ -1,0 +1,39 @@
+{
+  "levelId": "addition-02",
+  "world": "addition",
+  "difficulty": 2,
+  "mathSkill": "addition_to_10",
+  "maxTotal": 10,
+  "name": "1-2: Desert Pits",
+  "primaryMechanic": "pit_jumping",
+  "secondaryMechanic": "addition_to_10",
+  "levelWidth": 2200,
+  "levelHeight": 480,
+  "groundY": 448,
+  "spawn": { "x": 80, "y": 400 },
+  "platforms": [
+    { "x": 350, "y": 340, "tiles": 2 },
+    { "x": 700, "y": 280, "tiles": 3 },
+    { "x": 1200, "y": 320, "tiles": 2 },
+    { "x": 1600, "y": 260, "tiles": 2 }
+  ],
+  "groundGaps": [
+    { "startX": 500, "endX": 564 },
+    { "startX": 900, "endX": 1028 },
+    { "startX": 1400, "endX": 1464 }
+  ],
+  "gapAnswerChallenge": { "x": 960, "y": 376 },
+  "checkpoints": [
+    { "x": 800, "y": 400 },
+    { "x": 1500, "y": 400 }
+  ],
+  "enemies": [
+    { "type": "beetle", "x": 400, "y": 448, "patrolRange": 40, "carriesQuestion": true, "mathDifficulty": 1 },
+    { "type": "beetle", "x": 1100, "y": 448, "patrolRange": 60, "carriesQuestion": true, "mathDifficulty": 2 }
+  ],
+  "secrets": [
+    { "type": "hidden_block", "x": 720, "y": 240, "reward": 10 },
+    { "type": "collectible", "x": 1620, "y": 220, "reward": 5 }
+  ],
+  "finish": { "x": 2100, "y": 384 }
+}

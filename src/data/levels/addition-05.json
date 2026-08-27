@@ -1,0 +1,53 @@
+{
+  "levelId": "addition-05",
+  "world": "addition",
+  "difficulty": 5,
+  "mathSkill": "addition_to_20",
+  "maxTotal": 20,
+  "name": "1-5: Sand Golem",
+  "primaryMechanic": "boss_fight",
+  "secondaryMechanic": "combined_skills",
+  "levelWidth": 1800,
+  "levelHeight": 540,
+  "groundY": 448,
+  "spawn": { "x": 80, "y": 400 },
+  "platforms": [
+    { "x": 300, "y": 340, "tiles": 2 },
+    { "x": 600, "y": 260, "tiles": 2 },
+    { "x": 1200, "y": 300, "tiles": 3 },
+    { "x": 1500, "y": 220, "tiles": 2 }
+  ],
+  "groundGaps": [
+    { "startX": 500, "endX": 564 }
+  ],
+  "checkpoints": [
+    { "x": 900, "y": 400 }
+  ],
+  "enemies": [
+    { "type": "beetle", "x": 400, "y": 448, "patrolRange": 40, "carriesQuestion": true, "mathDifficulty": 3 }
+  ],
+  "boss": {
+    "type": "sand_golem",
+    "x": 1400,
+    "y": 400,
+    "arena": { "x": 1100, "y": 0, "width": 700, "height": 540 },
+    "mathSkill": "addition_to_20",
+    "maxTotal": 20
+  },
+  "cameraZones": [
+    {
+      "trigger": { "x": 1050, "y": 300, "width": 100, "height": 200 },
+      "target": { "x": 1100, "y": 0, "width": 700, "height": 540 },
+      "lock": true,
+      "zoom": 1
+    }
+  ],
+  "secrets": [
+    { "type": "collectible", "x": 620, "y": 220, "reward": 10 }
+  ],
+  "playerTuning": {
+    "maxAirJumps": 1,
+    "dashEnabled": true
+  },
+  "finish": { "x": 1700, "y": 384 }
+}
